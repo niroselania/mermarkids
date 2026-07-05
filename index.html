@@ -141,7 +141,7 @@
               </label>
             </div>
             <div class="row">
-              <label>Cuenta
+              <label>Cuenta de la nueva seña
                 <select name="account" required>
                   <option value="MARIAN MP">MARIAN MP</option>
                   <option value="MARIAN EF">MARIAN EF</option>
@@ -158,7 +158,7 @@
               </label>
             </div>
             <div class="row">
-              <label>Seña / cobrado
+              <label>Nueva seña / cobro
                 <input id="deposit" name="deposit" type="number" min="0" step="0.01" value="0">
               </label>
               <label>Estado del pedido
@@ -172,6 +172,7 @@
             </div>
             <div class="computed">
               <div><span>Total a abonar</span><strong id="orderTotal">$0</strong></div>
+              <div><span>Cobrado acumulado</span><strong id="orderPaid">$0</strong></div>
               <div><span>Resta abonar</span><strong id="orderPending">$0</strong></div>
             </div>
             <div class="footer-actions">
@@ -224,8 +225,9 @@
               <thead>
                 <tr>
                   <th>Orden</th><th>Fecha</th><th>Cliente</th><th>Producto</th><th class="money">Cant.</th>
-                  <th class="money">Precio</th><th class="money">Total</th><th class="money">Cobrado</th>
-                  <th>Cuenta</th><th class="money">Resta</th><th>Pago</th><th>Estado</th><th></th>
+                  <th class="money">Precio</th><th class="money">Total</th><th class="money">Seña EF</th>
+                  <th class="money">Seña MP</th><th class="money">Cobrado</th><th class="money">Resta</th>
+                  <th>Pago</th><th>Estado</th><th></th>
                 </tr>
               </thead>
               <tbody id="ordersBody"></tbody>
@@ -275,7 +277,7 @@
       orderId: $("orderId"), orderNumber: $("orderNumber"), findOrderNumber: $("findOrderNumber"),
       orderDate: $("orderDate"), expenseDate: $("expenseDate"), quantity: $("quantity"),
       unitPrice: $("unitPrice"), deposit: $("deposit"), paidStatus: $("paidStatus"),
-      orderTotal: $("orderTotal"), orderPending: $("orderPending"),
+      orderTotal: $("orderTotal"), orderPaid: $("orderPaid"), orderPending: $("orderPending"),
       ordersBody: $("ordersBody"), expensesBody: $("expensesBody"), accountsBody: $("accountsBody"),
       ordersEmpty: $("ordersEmpty"), expensesEmpty: $("expensesEmpty"),
       mOrders: $("mOrders"), mSales: $("mSales"), mPaid: $("mPaid"), mPending: $("mPending"),
@@ -320,18 +322,22 @@
 
     function getOrderNumbers() {
       const total = number(els.quantity.value) * number(els.unitPrice.value);
-      let deposit = number(els.deposit.value);
-      if (els.paidStatus.value === "paid") deposit = total;
-      if (els.paidStatus.value === "pending") deposit = 0;
-      deposit = Math.min(Math.max(deposit, 0), total);
-      return { total, deposit, pending: Math.max(total - deposit, 0) };
+      const editing = state.orders.find(item => String(item.id) === String(els.orderId.value));
+      const currentPaid = editing ? number(editing.deposit) : 0;
+      let newPayment = number(els.deposit.value);
+      if (els.paidStatus.value === "paid") newPayment = Math.max(total - currentPaid, 0);
+      if (els.paidStatus.value === "pending") newPayment = 0;
+      newPayment = Math.min(Math.max(newPayment, 0), Math.max(total - currentPaid, 0));
+      const paid = Math.min(currentPaid + newPayment, total);
+      return { total, paid, newPayment, pending: Math.max(total - paid, 0) };
     }
 
     function updateOrderPreview() {
-      const { total, pending } = getOrderNumbers();
-      if (els.paidStatus.value === "paid" && number(els.deposit.value) !== total) els.deposit.value = total.toFixed(2);
+      const { total, paid, newPayment, pending } = getOrderNumbers();
+      if (els.paidStatus.value === "paid" && number(els.deposit.value) !== newPayment) els.deposit.value = newPayment.toFixed(2);
       if (els.paidStatus.value === "pending" && number(els.deposit.value) !== 0) els.deposit.value = "0";
       els.orderTotal.textContent = money.format(total);
+      els.orderPaid.textContent = money.format(paid);
       els.orderPending.textContent = money.format(pending);
     }
 
@@ -394,7 +400,7 @@
       els.orderForm.product.value = item.product;
       els.orderForm.quantity.value = item.quantity;
       els.orderForm.unitPrice.value = item.unitPrice;
-      els.orderForm.deposit.value = item.deposit;
+      els.orderForm.deposit.value = 0;
       els.orderForm.account.value = item.account;
       els.orderForm.paidStatus.value = item.paidStatus;
       els.orderForm.orderStatus.value = item.orderStatus || "PENDIENTE DE ENTREGA";
@@ -441,10 +447,15 @@
       if (item.deposit > 0) return "Con seña";
       return "Aun no pago";
     }
+    function paymentAccountsText(item) {
+      const entries = Object.entries(item.paymentsByAccount || {}).filter(([, value]) => number(value) > 0);
+      return entries.length ? entries.map(([account, value]) => `${account}: ${money.format(value)}`).join(" / ") : "-";
+    }
     function downloadOrderTicket(item) {
       if (!item) return;
       const separator = "-".repeat(34);
       const productLines = String(item.product || "").split(/\r?\n/).map(line => `  ${line}`).join("\n");
+      const paymentLines = (item.payments || []).map(payment => `  ${payment.date} ${payment.account} ${money.format(payment.amount)}`);
       const ticket = [
         "          MERMARKIDS",
         "       COMPROBANTE DE PEDIDO",
@@ -459,9 +470,13 @@
         ticketLine("Precio", money.format(item.unitPrice)),
         ticketLine("Total", money.format(item.total)),
         separator,
-        ticketLine("Seña", money.format(item.deposit)),
+        ticketLine("Seña EF", money.format(item.depositCash || 0)),
+        ticketLine("Seña MP", money.format(item.depositMp || 0)),
+        ticketLine("Cobrado", money.format(item.deposit)),
         ticketLine("Resta", money.format(item.pending)),
         ticketLine("Pago", paymentText(item)),
+        "Pagos:",
+        ...(paymentLines.length ? paymentLines : ["  -"]),
         separator,
         "Gracias por tu compra"
       ].join("\n");
@@ -478,9 +493,9 @@
         <tr>
           <td>${escapeHtml(item.orderNumber)}</td><td>${escapeHtml(item.date)}</td><td>${escapeHtml(item.customer)}</td>
           <td>${escapeHtml(item.product)}</td><td class="money">${item.quantity}</td><td class="money">${money.format(item.unitPrice)}</td>
-          <td class="money">${money.format(item.total)}</td><td class="money">${money.format(item.deposit)}</td>
-          <td><span class="pill ${accountType(item.account)}">${escapeHtml(item.account)}</span></td>
-          <td class="money">${money.format(item.pending)}</td><td>${paidLabel(item)}</td><td>${escapeHtml(item.orderStatus)}</td>
+          <td class="money">${money.format(item.total)}</td><td class="money">${money.format(item.depositCash || 0)}</td>
+          <td class="money">${money.format(item.depositMp || 0)}</td><td class="money">${money.format(item.deposit)}</td>
+          <td class="money">${money.format(item.pending)}</td><td title="${escapeHtml(paymentAccountsText(item))}">${paidLabel(item)}</td><td>${escapeHtml(item.orderStatus)}</td>
           <td><div class="row-actions"><button class="secondary" type="button" data-edit="${item.id}">Editar</button><button class="secondary" type="button" data-download-order="${item.id}">Descargar</button><button class="danger" type="button" data-delete-orders="${item.id}">Borrar</button></div></td>
         </tr>`).join("");
       els.ordersEmpty.classList.toggle("hidden", state.orders.length > 0);
@@ -509,7 +524,7 @@
       });
 
       els.accountsBody.innerHTML = accounts.map(account => {
-        const paid = state.orders.filter(item => item.account === account).reduce((sum, item) => sum + item.deposit, 0);
+        const paid = state.orders.reduce((sum, item) => sum + number((item.paymentsByAccount || {})[account]), 0);
         const expenses = expensesByAccount[account] || 0;
         return `<tr><td><span class="pill ${accountType(account)}">${account}</span></td><td class="money">${money.format(paid)}</td><td class="money">${money.format(expenses)}</td><td class="money">${money.format(paid - expenses)}</td></tr>`;
       }).join("");
@@ -539,10 +554,10 @@
     function exportCsv(kind) {
       const isOrders = kind === "orders";
       const headers = isOrders
-        ? ["ORDEN", "FECHA", "NOMBRE Y APELLIDO", "TELEFONO", "PRODUCTO", "CANTIDAD", "PRECIO UNITARIO", "TOTAL ABONAR", "SEÑA", "CUENTA", "RESTA ABONAR", "ABONO", "ESTADO PEDIDO"]
+        ? ["ORDEN", "FECHA", "NOMBRE Y APELLIDO", "TELEFONO", "PRODUCTO", "CANTIDAD", "PRECIO UNITARIO", "TOTAL ABONAR", "SEÑA EF", "SEÑA MP", "SEÑA TOTAL", "CUENTAS SEÑAS", "RESTA ABONAR", "ABONO", "ESTADO PEDIDO"]
         : ["FECHA", "CONCEPTO", "EFECTIVO", "MP", "CUENTA", "TOTAL MER", "TOTAL MARIAN", "TOTAL CAJA"];
       const rows = state[kind].map(item => isOrders
-        ? [item.orderNumber, item.date, item.customer, item.phone, item.product, item.quantity, item.unitPrice, item.total, item.deposit, item.account, item.pending, item.paidStatus, item.orderStatus]
+        ? [item.orderNumber, item.date, item.customer, item.phone, item.product, item.quantity, item.unitPrice, item.total, item.depositCash || 0, item.depositMp || 0, item.deposit, paymentAccountsText(item), item.pending, item.paidStatus, item.orderStatus]
         : [item.date, item.concept, item.cash, item.mp, item.account, item.mer, item.marian, item.total]);
       const csv = [headers, ...rows].map(row => row.map(csvCell).join(";")).join("\n");
       const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
