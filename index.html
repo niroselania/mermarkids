@@ -2,594 +2,1500 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#C0A698">
   <title>MerMarKids Ventas</title>
+  <link rel="icon" href="assets/mermarkids.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
     :root {
-      --ink: #202936;
-      --muted: #667085;
-      --line: #d7dee8;
-      --soft: #f5f7fb;
-      --brand: #0f766e;
-      --brand-dark: #115e59;
-      --danger: #b42318;
-      --cash: #2f6b3f;
-      --mp: #285f9f;
-      --shadow: 0 8px 22px rgba(32, 41, 57, .08);
+      --bg: #F7F1EC;
+      --surface: #FFFFFF;
+      --surface-2: #FBF7F3;
+      --ink: #3E2F28;
+      --muted: #8A7A70;
+      --line: #EADFD6;
+      --brand: #C0A698;
+      --brand-strong: #8C6F60;
+      --brand-dark: #6E5446;
+      --brand-soft: #F1E6DE;
+      --cream: #F6EFEA;
+      --ok: #5E8F5A; --ok-bg: #EAF3E8;
+      --danger: #B9553E; --danger-bg: #FBEDE8;
+      --warn: #B7862A; --warn-bg: #FBF4DF;
+      --mp: #4F78A8; --mp-bg: #EAF0F7;
+      --cash: #5E8F5A; --cash-bg: #EAF3E8;
+      --st-grafica: #7E68B0; --st-grafica-bg: #F1ECF8;
+      --st-pano: #A9811F; --st-pano-bg: #FBF4DF;
+      --st-pendiente: #C46A2E; --st-pendiente-bg: #FCEEE3;
+      --st-entrega: #4F8A4A; --st-entrega-bg: #EAF3E8;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 2px rgba(110, 84, 70, .06), 0 8px 24px rgba(110, 84, 70, .08);
+      --shadow-lg: 0 20px 50px rgba(62, 47, 40, .22);
+      --font-title: "Quicksand", "Nunito", system-ui, sans-serif;
+      --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--soft); color: var(--ink); }
-    button, input, select, textarea { font: inherit; }
-    button { min-height: 38px; border: 1px solid transparent; border-radius: 6px; padding: 8px 12px; cursor: pointer; background: var(--brand); color: #fff; font-weight: 700; }
-    button:hover { background: var(--brand-dark); }
-    button.secondary { background: #fff; color: var(--ink); border-color: var(--line); }
-    button.secondary:hover { background: #eef3f8; }
-    button.danger { background: #fff; color: var(--danger); border-color: #f2b8b5; }
-    button.danger:hover { background: #fff1f0; }
-    header { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
-    .topbar { max-width: 1440px; margin: 0 auto; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .mark { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 1px solid #e8dfd8; background: #fff; }
-    h1 { margin: 0; font-size: 20px; letter-spacing: 0; }
-    h2 { margin: 0; padding: 12px 14px; font-size: 15px; border-bottom: 1px solid var(--line); background: #fbfcfe; }
-    .sub { margin-top: 2px; color: var(--muted); font-size: 12px; }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-    main { max-width: 1440px; margin: 0 auto; padding: 18px; }
-    .metrics { display: grid; grid-template-columns: repeat(6, minmax(145px, 1fr)); gap: 10px; margin-bottom: 16px; }
-    .metric, .panel { background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); overflow: hidden; }
-    .metric { padding: 12px; min-height: 82px; }
-    .metric span { display: block; color: var(--muted); font-size: 12px; margin-bottom: 8px; }
-    .metric strong { display: block; font-size: 22px; white-space: nowrap; }
-    .workspace { display: grid; grid-template-columns: minmax(350px, 460px) minmax(0, 1fr); gap: 16px; align-items: start; }
-    .stack { display: grid; gap: 16px; }
-    .form { padding: 14px; display: grid; gap: 12px; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    label { display: grid; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 700; }
-    input, select, textarea { width: 100%; min-height: 38px; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; background: #fff; color: var(--ink); }
-    textarea { min-height: 68px; resize: vertical; }
-    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(15, 118, 110, .18); border-color: var(--brand); }
-    .computed { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; }
-    .computed span { display: block; color: var(--muted); font-size: 11px; margin-bottom: 4px; }
-    .computed strong { display: block; font-size: 18px; }
-    .footer-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
-    .table-wrap { overflow: auto; max-height: 335px; }
-    table { width: 100%; min-width: 1080px; border-collapse: collapse; background: #fff; }
-    th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: middle; font-size: 13px; white-space: nowrap; }
-    th { position: sticky; top: 0; z-index: 1; background: #f3f6fa; color: #344054; font-size: 12px; }
-    .money { text-align: right; }
-    .pill { display: inline-flex; align-items: center; min-height: 24px; border-radius: 999px; padding: 3px 9px; font-size: 12px; font-weight: 700; border: 1px solid var(--line); }
-    .pill.cash { color: var(--cash); background: #edf8ef; }
-    .pill.mp { color: var(--mp); background: #edf4ff; }
-    .pill.pending { color: var(--danger); background: #fff1f0; }
-    .pill.ok { color: var(--brand); background: #ecfdf5; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--font-body); background: var(--bg); color: var(--ink); font-size: 14px; -webkit-font-smoothing: antialiased; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    h1, h2, h3 { font-family: var(--font-title); margin: 0; letter-spacing: 0; }
+    .icon { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .hidden { display: none !important; }
+
+    /* buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 1px solid transparent; background: var(--brand-strong); color: #fff; font-weight: 600; cursor: pointer; transition: transform .15s ease, background .2s ease, box-shadow .2s ease; white-space: nowrap; }
+    .btn:hover { background: var(--brand-dark); box-shadow: 0 6px 16px rgba(110, 84, 70, .25); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0) scale(.98); }
+    .btn.ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+    .btn.ghost:hover { background: var(--brand-soft); box-shadow: none; }
+    .btn.danger { background: var(--danger); }
+    .btn.small { min-height: 32px; padding: 5px 12px; font-size: 13px; }
+    .icon-btn { width: 34px; height: 34px; display: inline-grid; place-items: center; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--brand-dark); cursor: pointer; transition: background .2s, color .2s, transform .15s; }
+    .icon-btn:hover { background: var(--brand-soft); transform: translateY(-1px); }
+    .icon-btn.wa { color: #1f9d55; }
+    .icon-btn.wa:hover { background: #e7f7ee; }
+    .icon-btn.del { color: var(--danger); }
+    .icon-btn.del:hover { background: var(--danger-bg); }
+    .icon-btn[disabled] { opacity: .35; cursor: not-allowed; transform: none; }
+
+    /* header */
+    header.app-header { background: linear-gradient(120deg, #FFFFFF 0%, var(--cream) 60%, var(--brand-soft) 100%); border-bottom: 1px solid var(--line); }
+    .topbar { max-width: 1440px; margin: 0 auto; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .mark { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 6px 18px rgba(140, 111, 96, .25); animation: float 6s ease-in-out infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4px) rotate(-3deg); } }
+    .brand h1 { font-size: 24px; font-weight: 700; color: var(--brand-dark); }
+    .slogan { font-family: var(--font-title); color: var(--brand-strong); font-size: 13px; font-weight: 600; }
+    .greeting { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+    .menu-wrap { position: relative; }
+    .menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 230px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lg); padding: 6px; z-index: 40; transform-origin: top right; animation: pop .16s ease-out; }
+    .menu button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 0; background: none; border-radius: 10px; cursor: pointer; text-align: left; }
+    .menu button:hover { background: var(--brand-soft); }
+    .menu hr { border: 0; border-top: 1px solid var(--line); margin: 6px 4px; }
+    @keyframes pop { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }
+
+    .warning-banner { max-width: 1440px; margin: 12px auto 0; padding: 0 20px; }
+    .warning-banner div { background: var(--warn-bg); color: #7a5a12; border: 1px solid #f0dfb0; padding: 10px 14px; border-radius: 12px; font-size: 13px; display: flex; gap: 10px; align-items: center; }
+
+    /* toolbar */
+    .toolbar { position: sticky; top: 0; z-index: 20; background: rgba(247, 241, 236, .88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .toolbar-inner { max-width: 1440px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .tabs { display: flex; gap: 4px; background: var(--surface); padding: 4px; border-radius: 999px; border: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+    .tab { display: inline-flex; gap: 7px; align-items: center; border: 0; background: none; padding: 8px 14px; border-radius: 999px; font-weight: 600; color: var(--muted); cursor: pointer; transition: background .25s, color .25s; white-space: nowrap; }
+    .tab:hover { color: var(--brand-dark); }
+    .tab.active { background: var(--brand-strong); color: #fff; box-shadow: 0 4px 12px rgba(140, 111, 96, .3); }
+    .tab .count { font-size: 11px; background: rgba(0,0,0,.08); padding: 1px 7px; border-radius: 999px; }
+    .tab.active .count { background: rgba(255,255,255,.25); }
+    .filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .search { position: relative; }
+    .search .icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+    .search input { padding-left: 38px; width: 270px; border-radius: 999px; }
+    .search kbd { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; background: var(--surface-2); }
+    .filters select { width: auto; border-radius: 999px; padding-right: 30px; }
+    .chip-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; min-height: 40px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-weight: 600; color: var(--muted); user-select: none; transition: all .2s; }
+    .chip-toggle input { display: none; }
+    .chip-toggle.on { background: var(--danger-bg); color: var(--danger); border-color: #f1c7bb; }
+    .clear-filters { border: 0; background: none; color: var(--brand-strong); font-weight: 600; cursor: pointer; text-decoration: underline; }
+
+    /* inputs */
+    input, select, textarea { width: 100%; min-height: 40px; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 12px; background: var(--surface); transition: border-color .2s, box-shadow .2s; }
+    textarea { min-height: 72px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px rgba(192, 166, 152, .25); }
+    label, .field > span { display: grid; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 600; }
+    .field { display: grid; gap: 6px; }
+    label input, label select, label textarea { font-weight: 400; font-size: 14px; color: var(--ink); }
+
+    main { max-width: 1440px; margin: 0 auto; padding: 20px; }
+    .view { animation: fadeUp .35s ease both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .filter-note { color: var(--muted); font-size: 12px; margin: -4px 0 14px; }
+
+    /* metrics */
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .metric { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); overflow: hidden; display: flex; gap: 14px; align-items: center; transition: transform .2s, box-shadow .2s; animation: fadeUp .4s ease both; }
+    .metric:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(110, 84, 70, .14); }
+    .metric .ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand-dark); flex: none; }
+    .metric .ico .icon { width: 22px; height: 22px; }
+    .metric span { display: block; color: var(--muted); font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+    .metric strong { display: block; font-size: 22px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .metric small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .metric.green .ico { background: var(--ok-bg); color: var(--ok); }
+    .metric.red .ico { background: var(--danger-bg); color: var(--danger); }
+    .metric.blue .ico { background: var(--mp-bg); color: var(--mp); }
+    .metric.yellow .ico { background: var(--warn-bg); color: var(--warn); }
+    .metric.lilac .ico { background: var(--st-grafica-bg); color: var(--st-grafica); }
+    .metrics .metric:nth-child(2) { animation-delay: .04s; } .metrics .metric:nth-child(3) { animation-delay: .08s; } .metrics .metric:nth-child(4) { animation-delay: .12s; }
+    .metrics .metric:nth-child(5) { animation-delay: .16s; } .metrics .metric:nth-child(6) { animation-delay: .2s; } .metrics .metric:nth-child(7) { animation-delay: .24s; } .metrics .metric:nth-child(8) { animation-delay: .28s; }
+
+    /* panels */
+    .grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 16px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+    .panel-head h2 { font-size: 16px; font-weight: 700; color: var(--brand-dark); display: flex; align-items: center; gap: 8px; }
+    .panel-head .hint { color: var(--muted); font-size: 12px; }
+    .panel-body { padding: 16px 18px; }
+    .empty { padding: 34px 18px; color: var(--muted); text-align: center; }
+    .empty .icon { width: 36px; height: 36px; color: var(--brand); display: block; margin: 0 auto 8px; }
+
+    /* charts */
+    .chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .bar { fill: var(--brand); transform-box: fill-box; transform-origin: bottom; animation: grow .7s cubic-bezier(.2,.8,.2,1) both; transition: fill .2s; }
+    .bar:hover { fill: var(--brand-strong); }
+    .bar.current { fill: var(--brand-strong); }
+    @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    .axis-label { font-size: 11px; fill: var(--muted); font-family: var(--font-body); }
+    .bar-value { font-size: 10.5px; fill: var(--brand-dark); font-weight: 600; font-family: var(--font-body); }
+    .hbars { display: grid; gap: 14px; }
+    .hbar-row { display: grid; gap: 6px; }
+    .hbar-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+    .hbar-track { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+    .hbar-fill { height: 100%; border-radius: 999px; width: 0; transition: width .9s cubic-bezier(.2,.8,.2,1); }
+    .donut-wrap { display: flex; gap: 18px; align-items: center; }
+    .donut { width: 150px; height: 150px; flex: none; }
+    .donut circle.seg { fill: none; stroke-width: 18; transition: stroke-dasharray .9s ease; }
+    .donut-center { font-family: var(--font-title); font-weight: 700; fill: var(--brand-dark); }
+    .legend { display: grid; gap: 8px; font-size: 13px; }
+    .legend div { display: flex; align-items: center; gap: 8px; }
+    .legend i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+    .legend b { margin-left: auto; padding-left: 10px; }
+
+    /* pending list */
+    .debt-list { display: grid; max-height: 440px; overflow-y: auto; scrollbar-width: thin; }
+    .debt-total { display: flex; justify-content: space-between; padding: 10px 18px; background: var(--danger-bg); color: var(--danger); font-weight: 700; font-size: 13px; border-top: 1px solid var(--line); }
+    .clickable { cursor: pointer; transition: color .2s; }
+    .clickable:hover { color: var(--brand-strong); text-decoration: underline; text-underline-offset: 4px; }
+    .count-badge { font-family: var(--font-body); font-size: 12px; background: var(--danger-bg); color: var(--danger); border-radius: 999px; padding: 2px 9px; }
+    .count-badge:empty { display: none; }
+    .debt-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    .mini-seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+    .mini-seg button { border: 0; background: none; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all .2s; }
+    .mini-seg button.active { background: var(--surface); color: var(--brand-dark); box-shadow: 0 2px 6px rgba(110,84,70,.15); }
+    .link-btn { border: 0; background: none; color: var(--brand-strong); font-weight: 700; font-size: 12.5px; cursor: pointer; padding: 4px; }
+    .link-btn:hover { text-decoration: underline; }
+    .age { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 8px; white-space: nowrap; background: var(--surface-2); color: var(--muted); }
+    .age.warn { background: var(--st-pendiente-bg); color: var(--st-pendiente); }
+    .age.late { background: var(--danger-bg); color: var(--danger); }
+    .debt-item { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--line); transition: background .2s; }
+    .debt-item:last-child { border-bottom: 0; }
+    .debt-item:hover { background: var(--surface-2); }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand-dark); font-weight: 700; font-family: var(--font-title); flex: none; }
+    .debt-item .info { flex: 1; min-width: 0; }
+    .debt-item .info strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .debt-item .info small { color: var(--muted); }
+    .debt-item .amount { font-weight: 700; color: var(--danger); white-space: nowrap; }
+
+    /* pills */
+    .pill { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .pill.cash { color: var(--cash); background: var(--cash-bg); }
+    .pill.mp { color: var(--mp); background: var(--mp-bg); }
+    .pill.ok { color: var(--ok); background: var(--ok-bg); }
+    .pill.pending { color: var(--danger); background: var(--danger-bg); }
+    .pill.partial { color: var(--warn); background: var(--warn-bg); }
+    .pill.neutral { color: var(--brand-dark); background: var(--brand-soft); }
+    .st-GRAFICA { color: var(--st-grafica); background: var(--st-grafica-bg); }
+    .st-EN-PANO { color: var(--st-pano); background: var(--st-pano-bg); }
+    .st-PENDIENTE-DE-ENTREGA { color: var(--st-pendiente); background: var(--st-pendiente-bg); }
+    .st-ENTREGA { color: var(--st-entrega); background: var(--st-entrega-bg); }
+
+    /* tables */
+    .table-wrap { overflow: auto; max-height: 620px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px 14px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th { position: sticky; top: 0; z-index: 1; background: var(--surface-2); color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    tbody tr { transition: background .2s; }
+    tbody tr:hover { background: var(--surface-2); }
+    .money { text-align: right; font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .product-cell { min-width: 200px; max-width: 320px; white-space: normal; line-height: 1.35; }
+    .clip { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .row-actions { display: inline-flex; gap: 6px; align-items: center; }
-    .empty, .message { padding: 14px; color: var(--muted); text-align: center; }
-    .message { text-align: left; border-top: 1px solid var(--line); }
-    .hidden { display: none; }
-    @media (max-width: 1120px) { .metrics { grid-template-columns: repeat(3, minmax(145px, 1fr)); } .workspace { grid-template-columns: 1fr; } }
-    @media (max-width: 680px) { .topbar { align-items: flex-start; flex-direction: column; } main { padding: 12px; } .metrics { grid-template-columns: 1fr 1fr; } .row, .computed { grid-template-columns: 1fr; } .metric strong { font-size: 18px; } table { min-width: 980px; } }
+    .order-no { font-weight: 700; color: var(--brand-dark); }
+    .progress { min-width: 190px; }
+    .progress-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; gap: 10px; }
+    .progress-track { height: 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--brand), var(--brand-strong)); width: 0; transition: width .8s cubic-bezier(.2,.8,.2,1); }
+    .progress-fill.full { background: linear-gradient(90deg, #8DBB88, var(--ok)); }
+    .flash { animation: flash 2.4s ease; }
+    @keyframes flash { 0%, 30% { background: #FFF3D6; box-shadow: inset 4px 0 0 var(--warn); } 100% { background: transparent; box-shadow: inset 0 0 0 transparent; } }
+    .leaving { animation: leave .3s ease forwards; }
+    @keyframes leave { to { opacity: 0; transform: translateX(16px); } }
+
+    /* order cards (mobile) */
+    .cards { display: none; padding: 12px; gap: 12px; }
+    .ocard { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 10px; box-shadow: var(--shadow); animation: fadeUp .3s ease both; }
+    .ocard-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .ocard-head strong { display: block; font-size: 15px; }
+    .ocard .money-line { display: flex; justify-content: space-between; font-size: 13px; }
+    .ocard .row-actions { justify-content: flex-end; }
+
+    /* kanban */
+    .board { display: grid; grid-template-columns: repeat(4, minmax(250px, 1fr)); gap: 14px; overflow-x: auto; padding-bottom: 6px; align-items: start; }
+    .column { background: rgba(255,255,255,.6); border: 1px dashed var(--line); border-radius: var(--radius); padding: 10px; min-height: 320px; transition: background .2s, border-color .2s, transform .2s; }
+    .column.drag-over { background: var(--brand-soft); border-color: var(--brand); transform: scale(1.01); }
+    .column-head { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px 10px; }
+    .column-head .pill { font-size: 13px; }
+    .column-head .total { color: var(--muted); font-size: 12px; font-weight: 600; }
+    .kcards { display: grid; gap: 10px; }
+    .kcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; box-shadow: var(--shadow); cursor: grab; display: grid; gap: 8px; transition: transform .15s, box-shadow .15s, opacity .2s; animation: fadeUp .3s ease both; border-left: 4px solid var(--line); }
+    .kcard:hover { transform: translateY(-2px) rotate(-.3deg); box-shadow: 0 12px 26px rgba(110,84,70,.16); }
+    .kcard.dragging { opacity: .45; transform: rotate(2deg); }
+    .kcard-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+    .kcard strong { font-size: 14px; }
+    .kcard .product { font-size: 12.5px; color: var(--ink); }
+    .kcard-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .kcard select { min-height: 30px; padding: 3px 8px; font-size: 12px; width: auto; border-radius: 8px; }
+    .column[data-status="GRAFICA"] .kcard { border-left-color: var(--st-grafica); }
+    .column[data-status="EN PAÑO"] .kcard { border-left-color: var(--st-pano); }
+    .column[data-status="PENDIENTE DE ENTREGA"] .kcard { border-left-color: var(--st-pendiente); }
+    .column[data-status="ENTREGA"] .kcard { border-left-color: var(--st-entrega); }
+
+    /* accounts */
+    .account-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .acard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); display: grid; gap: 10px; animation: fadeUp .4s ease both; }
+    .acard .line { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+    .acard .line b { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .acard .saldo { font-size: 24px; font-weight: 700; font-family: var(--font-title); font-variant-numeric: tabular-nums; }
+    .acard .saldo.neg { color: var(--danger); }
+
+    /* drawer */
+    .overlay { position: fixed; inset: 0; background: rgba(62, 47, 40, .35); backdrop-filter: blur(2px); z-index: 50; opacity: 0; pointer-events: none; transition: opacity .25s; }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+    .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100vw); background: var(--surface); z-index: 60; box-shadow: var(--shadow-lg); transform: translateX(100%); transition: transform .32s cubic-bezier(.2,.8,.2,1); display: flex; flex-direction: column; }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid var(--line); background: linear-gradient(120deg, #fff, var(--cream)); }
+    .drawer-head h2 { font-size: 20px; color: var(--brand-dark); }
+    .drawer-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
+    .drawer-foot { padding: 14px 20px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 8px; background: var(--surface-2); }
+    .form { display: grid; gap: 14px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .computed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px; background: var(--cream); border-radius: 14px; }
+    .computed span { display: block; color: var(--muted); font-size: 11px; font-weight: 600; margin-bottom: 4px; }
+    .computed strong { display: block; font-size: 18px; font-family: var(--font-title); font-variant-numeric: tabular-nums; }
+    .computed .progress { grid-column: 1 / -1; min-width: 0; }
+    .segmented { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
+    .segmented input { display: none; }
+    .segmented label { text-align: center; padding: 8px 6px; border-radius: 9px; cursor: pointer; color: var(--muted); font-size: 13px; transition: all .2s; display: block; }
+    .segmented input:checked + label { background: var(--surface); color: var(--brand-dark); box-shadow: 0 2px 8px rgba(110,84,70,.15); }
+    .status-picker { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .status-picker input { display: none; }
+    .status-picker label { flex-direction: row; display: flex; align-items: center; justify-content: center; padding: 9px; border-radius: 10px; border: 1px solid var(--line); cursor: pointer; font-size: 12.5px; transition: all .2s; color: var(--muted); }
+    .status-picker input:checked + label { border-color: currentColor; box-shadow: 0 0 0 2px currentColor inset; }
+    .status-picker input:checked + label.st-GRAFICA, .status-picker label.st-GRAFICA:hover { color: var(--st-grafica); background: var(--st-grafica-bg); }
+    .status-picker input:checked + label.st-EN-PANO, .status-picker label.st-EN-PANO:hover { color: var(--st-pano); background: var(--st-pano-bg); }
+    .status-picker input:checked + label.st-PENDIENTE-DE-ENTREGA, .status-picker label.st-PENDIENTE-DE-ENTREGA:hover { color: var(--st-pendiente); background: var(--st-pendiente-bg); }
+    .status-picker input:checked + label.st-ENTREGA, .status-picker label.st-ENTREGA:hover { color: var(--st-entrega); background: var(--st-entrega-bg); }
+    .status-picker label { background: var(--surface); }
+    .history { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .history h3 { font-size: 13px; padding: 10px 12px; background: var(--surface-2); border-bottom: 1px solid var(--line); color: var(--brand-dark); }
+    .history div { display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .history div:last-child { border-bottom: 0; }
+    .field-error { border-color: var(--danger) !important; animation: shake .35s; }
+    @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+    /* toasts */
+    .toasts { position: fixed; right: 20px; bottom: 20px; display: grid; gap: 10px; z-index: 90; width: min(380px, calc(100vw - 40px)); }
+    .toast { display: flex; gap: 12px; align-items: center; background: var(--ink); color: #fff; padding: 12px 14px; border-radius: 14px; box-shadow: var(--shadow-lg); animation: toastIn .35s cubic-bezier(.2,.8,.2,1); position: relative; overflow: hidden; }
+    .toast.out { animation: toastOut .3s ease forwards; }
+    .toast .t-ico { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+    .toast.success .t-ico { background: #6FA86A; }
+    .toast.error .t-ico { background: #D0674D; }
+    .toast.info .t-ico { background: var(--brand); }
+    .toast .t-msg { flex: 1; font-size: 13.5px; line-height: 1.35; }
+    .toast button { background: none; border: 1px solid rgba(255,255,255,.4); color: #fff; border-radius: 999px; padding: 5px 12px; font-weight: 700; cursor: pointer; }
+    .toast button:hover { background: rgba(255,255,255,.12); }
+    .toast .bar-timer { position: absolute; left: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.5); animation: timer linear forwards; }
+    @keyframes timer { from { width: 100%; } to { width: 0; } }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(20px) scale(.96); } to { opacity: 1; transform: none; } }
+    @keyframes toastOut { to { opacity: 0; transform: translateX(30px); } }
+
+    /* login */
+    .login { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: radial-gradient(circle at 30% 20%, #fff 0%, var(--cream) 45%, var(--brand-soft) 100%); padding: 20px; }
+    .login-card { background: var(--surface); border-radius: 24px; padding: 30px; width: min(380px, 100%); box-shadow: var(--shadow-lg); text-align: center; display: grid; gap: 14px; animation: fadeUp .45s ease; }
+    .login-card img { width: 120px; height: 120px; border-radius: 50%; margin: 0 auto; object-fit: cover; animation: float 6s ease-in-out infinite; }
+    .login-card h2 { color: var(--brand-dark); font-size: 22px; }
+    .login-card p { margin: 0; color: var(--muted); }
+    .login-error { color: var(--danger); font-size: 13px; min-height: 18px; }
+
+    /* skeleton */
+    .skeleton { background: linear-gradient(90deg, var(--surface-2) 25%, var(--brand-soft) 50%, var(--surface-2) 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; border-radius: 8px; color: transparent !important; }
+    @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+    .fab { display: none; position: fixed; right: 18px; bottom: 18px; width: 58px; height: 58px; border-radius: 50%; border: 0; background: var(--brand-strong); color: #fff; box-shadow: 0 10px 24px rgba(110,84,70,.4); z-index: 30; cursor: pointer; place-items: center; }
+    .fab .icon { width: 26px; height: 26px; }
+
+    @media (max-width: 1180px) {
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .account-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .search input { width: 200px; }
+    }
+    @media (max-width: 760px) {
+      .topbar { padding: 12px 14px; }
+      .mark { width: 52px; height: 52px; }
+      .brand h1 { font-size: 19px; }
+      .header-actions .btn .label { display: none; }
+      .header-actions .btn { padding: 8px 11px; }
+      .toolbar-inner { padding: 8px 12px; }
+      .filters { width: 100%; }
+      .search { flex: 1 1 100%; }
+      .search input { width: 100%; }
+      .search kbd { display: none; }
+      .filters select, .chip-toggle { flex: 1; }
+      main { padding: 12px; }
+      .metrics { gap: 10px; }
+      .metric { padding: 12px; gap: 10px; }
+      .metric .ico { width: 36px; height: 36px; border-radius: 12px; }
+      .metric strong { font-size: 17px; }
+      .row { grid-template-columns: 1fr; }
+      .computed { grid-template-columns: 1fr 1fr; }
+      .orders-table, .expenses-table { display: none; }
+      .cards { display: grid; }
+      .account-cards { grid-template-columns: 1fr; }
+      .board { grid-template-columns: repeat(4, 82vw); scroll-snap-type: x mandatory; }
+      .column { scroll-snap-align: start; }
+      .donut-wrap { flex-direction: column; align-items: stretch; }
+      .donut { margin: 0 auto; }
+      .fab { display: grid; }
+      .header-actions { flex-wrap: nowrap; }
+      .header-actions > [data-action="new-order"] { display: none; }
+      .greeting { display: none; }
+      .slogan { font-size: 12px; }
+      .debt-item { padding: 12px; gap: 10px; }
+      .debt-item [data-action="edit-order"] { display: none; }
+      .panel-head { flex-wrap: wrap; }
+      .debt-tools { width: 100%; justify-content: space-between; }
+      .debt-item .amount { font-size: 13px; }
+      .debt-item .info small { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+      .ocard-head .order-no + .muted { display: block; }
+      .toasts { right: 12px; left: 12px; width: auto; bottom: 88px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+    @media print { .toolbar, .header-actions, .fab, .toasts { display: none !important; } }
   </style>
 </head>
 <body>
-  <header>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M7 9v.01M17 15v.01"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h11v4"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13.5h2"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4V7z"/><path d="M10 7v10" stroke-dasharray="2 2"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8L4 20z"/><path d="M9 9.5c.3 2 1.8 3.8 4 4.6l1.2-1.2 2 .8c-.2 1.3-1.3 2-2.5 1.8C10.6 15 8.3 12.6 8 9.9 7.9 8.8 8.6 7.8 9.9 7.6l.8 2-1.1 1"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16M20 20v-4h-4"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  </svg>
+
+  <!-- Login -->
+  <div class="login hidden" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <img src="assets/mermarkids.png" alt="Logo MerMarKids">
+      <h2>¡Hola de nuevo!</h2>
+      <p>Ingresá la clave para ver las ventas.</p>
+      <input id="loginPassword" type="password" placeholder="Clave" autocomplete="current-password" required>
+      <div class="login-error" id="loginError"></div>
+      <button class="btn" type="submit"><svg class="icon"><use href="#i-lock"/></svg>Entrar</button>
+    </form>
+  </div>
+
+  <header class="app-header">
     <div class="topbar">
       <div class="brand">
         <img class="mark" src="assets/mermarkids.png" alt="Logo MerMarKids">
         <div>
-          <h1>MerMarKids Ventas</h1>
-          <div class="sub" id="todayLabel"></div>
+          <h1>MerMarKids</h1>
+          <div class="slogan">Energía escorpiana en cada prenda</div>
+          <div class="greeting" id="greeting"></div>
         </div>
       </div>
-      <div class="actions">
-        <button class="secondary" id="refreshBtn" type="button">Actualizar</button>
-        <button class="secondary" id="exportOrdersBtn" type="button">Exportar pedidos</button>
-        <button class="secondary" id="exportExpensesBtn" type="button">Exportar gastos</button>
+      <div class="header-actions">
+        <button class="btn" type="button" data-action="new-order"><svg class="icon"><use href="#i-plus"/></svg><span class="label">Nuevo pedido</span></button>
+        <button class="btn ghost" type="button" data-action="new-expense"><svg class="icon"><use href="#i-receipt"/></svg><span class="label">Nuevo gasto</span></button>
+        <div class="menu-wrap">
+          <button class="btn ghost" type="button" id="menuBtn" aria-haspopup="true" aria-label="Más opciones"><svg class="icon"><use href="#i-dots"/></svg></button>
+          <div class="menu hidden" id="menu">
+            <button type="button" data-action="refresh"><svg class="icon"><use href="#i-refresh"/></svg>Actualizar datos</button>
+            <button type="button" data-action="export-orders"><svg class="icon"><use href="#i-download"/></svg>Exportar pedidos (CSV)</button>
+            <button type="button" data-action="export-expenses"><svg class="icon"><use href="#i-download"/></svg>Exportar gastos (CSV)</button>
+            <button type="button" data-action="backup"><svg class="icon"><use href="#i-db"/></svg>Descargar respaldo completo</button>
+            <hr id="logoutSep">
+            <button type="button" data-action="logout" id="logoutBtn"><svg class="icon"><use href="#i-logout"/></svg>Cerrar sesión</button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
+  <div class="warning-banner hidden" id="noPasswordBanner"><div><svg class="icon"><use href="#i-lock"/></svg><span>La app está abierta sin clave. Configurá la variable <b>APP_PASSWORD</b> en Portainer para protegerla.</span></div></div>
+
+  <nav class="toolbar">
+    <div class="toolbar-inner">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="panel" type="button"><svg class="icon"><use href="#i-grid"/></svg>Panel</button>
+        <button class="tab" data-tab="pedidos" type="button"><svg class="icon"><use href="#i-list"/></svg>Pedidos <span class="count" id="countOrders">0</span></button>
+        <button class="tab" data-tab="tablero" type="button"><svg class="icon"><use href="#i-board"/></svg>Tablero</button>
+        <button class="tab" data-tab="gastos" type="button"><svg class="icon"><use href="#i-receipt"/></svg>Gastos <span class="count" id="countExpenses">0</span></button>
+        <button class="tab" data-tab="cuentas" type="button"><svg class="icon"><use href="#i-users"/></svg>Cuentas</button>
+      </div>
+      <div class="filters">
+        <div class="search">
+          <svg class="icon"><use href="#i-search"/></svg>
+          <input id="searchInput" type="search" placeholder="Buscar cliente, producto, orden, teléfono…" autocomplete="off">
+          <kbd>/</kbd>
+        </div>
+        <select id="monthFilter" aria-label="Mes"></select>
+        <select id="statusFilter" aria-label="Estado">
+          <option value="">Todos los estados</option>
+        </select>
+        <label class="chip-toggle" id="pendingToggle"><input type="checkbox" id="pendingOnly">Con saldo</label>
+        <button class="clear-filters hidden" id="clearFilters" type="button">Limpiar</button>
+      </div>
+    </div>
+  </nav>
 
   <main>
-    <section class="metrics">
-      <div class="metric"><span>Ventas cargadas</span><strong id="mOrders">0</strong></div>
-      <div class="metric"><span>Total a cobrar</span><strong id="mSales">$0</strong></div>
-      <div class="metric"><span>Señas / cobrado</span><strong id="mPaid">$0</strong></div>
-      <div class="metric"><span>Resta cobrar</span><strong id="mPending">$0</strong></div>
-      <div class="metric"><span>Gastos</span><strong id="mExpenses">$0</strong></div>
-      <div class="metric"><span>Total caja</span><strong id="mCashbox">$0</strong></div>
-    </section>
+    <div class="filter-note hidden" id="filterNote"></div>
 
-    <section class="workspace">
-      <div class="stack">
-        <div class="panel">
-          <h2 id="orderTitle">Nuevo pedido</h2>
-          <form class="form" id="findForm">
-            <div class="row">
-              <label>Buscar por orden
-                <input id="findOrderNumber" type="number" min="1" placeholder="Ej: 56789">
-              </label>
-              <label>&nbsp;
-                <button class="secondary" type="submit">Traer pedido</button>
-              </label>
-            </div>
-          </form>
-          <form class="form" id="orderForm">
-            <input id="orderId" name="id" type="hidden">
-            <div class="row">
-              <label>Orden
-                <input id="orderNumber" name="orderNumber" type="number" min="1" required>
-              </label>
-              <label>Fecha
-                <input id="orderDate" name="date" type="date" required>
-              </label>
-            </div>
-            <label>Nombre y apellido
-              <input name="customer" autocomplete="name" required>
-            </label>
-            <label>Telefono
-              <input name="phone" inputmode="tel" autocomplete="tel">
-            </label>
-            <label>Producto
-              <textarea name="product" required></textarea>
-            </label>
-            <div class="row">
-              <label>Cantidad
-                <input id="quantity" name="quantity" type="number" min="1" step="1" value="1" required>
-              </label>
-              <label>Precio unitario
-                <input id="unitPrice" name="unitPrice" type="number" min="0" step="0.01" value="0" required>
-              </label>
-            </div>
-            <div class="row">
-              <label>Cuenta de la nueva seña
-                <select name="account" required>
-                  <option value="MARIAN MP">MARIAN MP</option>
-                  <option value="MARIAN EF">MARIAN EF</option>
-                  <option value="MER MP">MER MP</option>
-                  <option value="MER EF">MER EF</option>
-                </select>
-              </label>
-              <label>Estado del pago
-                <select id="paidStatus" name="paidStatus">
-                  <option value="partial">Con seña</option>
-                  <option value="paid">Abonado total</option>
-                  <option value="pending">Pendiente</option>
-                </select>
-              </label>
-            </div>
-            <div class="row">
-              <label>Nueva seña / cobro
-                <input id="deposit" name="deposit" type="number" min="0" step="0.01" value="0">
-              </label>
-              <label>Estado del pedido
-                <select id="orderStatus" name="orderStatus">
-                  <option value="GRAFICA">GRAFICA</option>
-                  <option value="ENTREGA">ENTREGA</option>
-                  <option value="PENDIENTE DE ENTREGA">PENDIENTE DE ENTREGA</option>
-                  <option value="EN PAÑO">EN PAÑO</option>
-                </select>
-              </label>
-            </div>
-            <div class="computed">
-              <div><span>Total a abonar</span><strong id="orderTotal">$0</strong></div>
-              <div><span>Cobrado acumulado</span><strong id="orderPaid">$0</strong></div>
-              <div><span>Resta abonar</span><strong id="orderPending">$0</strong></div>
-            </div>
-            <div class="footer-actions">
-              <button class="secondary" id="newOrderBtn" type="button">Nuevo</button>
-              <button type="submit">Guardar pedido</button>
-            </div>
-          </form>
-          <div class="message hidden" id="message"></div>
-        </div>
-
-        <div class="panel">
-          <h2>Nuevo gasto</h2>
-          <form class="form" id="expenseForm">
-            <div class="row">
-              <label>Fecha
-                <input id="expenseDate" name="date" type="date" required>
-              </label>
-              <label>Cuenta
-                <select name="account" required>
-                  <option value="MER">MER</option>
-                  <option value="MARIAN">MARIAN</option>
-                  <option value="COMPARTIDO">COMPARTIDO</option>
-                </select>
-              </label>
-            </div>
-            <label>Concepto
-              <input name="concept" required>
-            </label>
-            <div class="row">
-              <label>Efectivo
-                <input name="cash" type="number" min="0" step="0.01" value="0">
-              </label>
-              <label>MP
-                <input name="mp" type="number" min="0" step="0.01" value="0">
-              </label>
-            </div>
-            <div class="footer-actions">
-              <button class="secondary" type="reset">Limpiar</button>
-              <button type="submit">Guardar gasto</button>
-            </div>
-          </form>
-        </div>
+    <!-- PANEL -->
+    <section class="view" data-view="panel">
+      <div class="metrics">
+        <div class="metric lilac"><div class="ico"><svg class="icon"><use href="#i-bag"/></svg></div><div><span>Pedidos</span><strong data-metric="orders">0</strong><small data-metric-sub="orders"></small></div></div>
+        <div class="metric"><div class="ico"><svg class="icon"><use href="#i-trend"/></svg></div><div><span>Total vendido</span><strong data-metric="sales">$0</strong></div></div>
+        <div class="metric green"><div class="ico"><svg class="icon"><use href="#i-check"/></svg></div><div><span>Señas / cobrado</span><strong data-metric="paid">$0</strong><small data-metric-sub="paid"></small></div></div>
+        <div class="metric red"><div class="ico"><svg class="icon"><use href="#i-clock"/></svg></div><div><span>Resta cobrar</span><strong data-metric="pending">$0</strong><small data-metric-sub="pending"></small></div></div>
+        <div class="metric yellow"><div class="ico"><svg class="icon"><use href="#i-receipt"/></svg></div><div><span>Gastos</span><strong data-metric="expenses">$0</strong></div></div>
+        <div class="metric blue"><div class="ico"><svg class="icon"><use href="#i-wallet"/></svg></div><div><span>Caja (cobrado − gastos)</span><strong data-metric="cashbox">$0</strong></div></div>
+        <div class="metric green"><div class="ico"><svg class="icon"><use href="#i-cash"/></svg></div><div><span>Ganancia estimada</span><strong data-metric="profit">$0</strong><small>vendido − gastos</small></div></div>
+        <div class="metric"><div class="ico"><svg class="icon"><use href="#i-ticket"/></svg></div><div><span>Ticket promedio</span><strong data-metric="avg">$0</strong></div></div>
       </div>
 
-      <div class="stack">
+      <div class="grid-2">
         <div class="panel">
-          <h2>Pedidos</h2>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Orden</th><th>Fecha</th><th>Cliente</th><th>Producto</th><th class="money">Cant.</th>
-                  <th class="money">Precio</th><th class="money">Total</th><th class="money">Seña EF</th>
-                  <th class="money">Seña MP</th><th class="money">Cobrado</th><th class="money">Resta</th>
-                  <th>Pago</th><th>Estado</th><th></th>
-                </tr>
-              </thead>
-              <tbody id="ordersBody"></tbody>
-            </table>
+          <div class="panel-head">
+            <h2 class="clickable" data-action="show-debts" title="Ver todos los pedidos con saldo"><svg class="icon"><use href="#i-clock"/></svg>Saldos pendientes <span class="count-badge" id="debtHint"></span></h2>
+            <div class="debt-tools">
+              <div class="mini-seg" role="group" aria-label="Ordenar saldos">
+                <button type="button" class="active" data-action="debt-sort" data-sort="old">Más antiguos</button>
+                <button type="button" data-action="debt-sort" data-sort="amount">Mayor monto</button>
+              </div>
+              <button class="link-btn" type="button" data-action="show-debts">Ver todos →</button>
+            </div>
           </div>
-          <div class="empty hidden" id="ordersEmpty">Todavia no hay pedidos cargados.</div>
+          <div id="debtList"></div>
         </div>
-
         <div class="panel">
-          <h2>Gastos</h2>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Fecha</th><th>Concepto</th><th class="money">Efectivo</th><th class="money">MP</th><th>Cuenta</th><th class="money">Total MER</th><th class="money">Total MARIAN</th><th class="money">Total</th><th></th></tr>
-              </thead>
-              <tbody id="expensesBody"></tbody>
-            </table>
-          </div>
-          <div class="empty hidden" id="expensesEmpty">Todavia no hay gastos cargados.</div>
+          <div class="panel-head"><h2><svg class="icon"><use href="#i-wallet"/></svg>Cobrado por cuenta</h2></div>
+          <div class="panel-body"><div class="hbars" id="accountChart"></div></div>
         </div>
-
+      </div>
+      <div class="grid-2" style="margin-top:16px">
         <div class="panel">
-          <h2>Cuentas</h2>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Cuenta</th><th class="money">Cobrado</th><th class="money">Gastos</th><th class="money">Saldo</th></tr></thead>
-              <tbody id="accountsBody"></tbody>
-            </table>
-          </div>
+          <div class="panel-head"><h2><svg class="icon"><use href="#i-trend"/></svg>Ventas por semana</h2><span class="hint">últimas 8 semanas</span></div>
+          <div class="panel-body chart" id="weeklyChart"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2><svg class="icon"><use href="#i-box"/></svg>Pedidos por estado</h2></div>
+          <div class="panel-body" id="statusChart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PEDIDOS -->
+    <section class="view hidden" data-view="pedidos">
+      <div class="panel">
+        <div class="panel-head"><h2><svg class="icon"><use href="#i-list"/></svg>Pedidos</h2><span class="hint" id="ordersHint"></span></div>
+        <div class="table-wrap orders-table">
+          <table>
+            <thead>
+              <tr><th>Orden</th><th>Fecha</th><th>Cliente</th><th>Producto</th><th class="money">Total</th><th>Cobro</th><th class="money">Resta</th><th>Estado</th><th></th></tr>
+            </thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+        <div class="cards" id="ordersCards"></div>
+        <div class="empty hidden" id="ordersEmpty"></div>
+      </div>
+    </section>
+
+    <!-- TABLERO -->
+    <section class="view hidden" data-view="tablero">
+      <p class="filter-note">Arrastrá cada pedido a la columna de su nueva etapa. En el celular, cambiá la etapa desde el selector de cada tarjeta.</p>
+      <div class="board" id="board"></div>
+    </section>
+
+    <!-- GASTOS -->
+    <section class="view hidden" data-view="gastos">
+      <div class="panel">
+        <div class="panel-head"><h2><svg class="icon"><use href="#i-receipt"/></svg>Gastos</h2><span class="hint" id="expensesHint"></span></div>
+        <div class="table-wrap expenses-table">
+          <table>
+            <thead><tr><th>Fecha</th><th>Concepto</th><th class="money">Efectivo</th><th class="money">MP</th><th>Cuenta</th><th class="money">Total MER</th><th class="money">Total MARIAN</th><th class="money">Total</th><th></th></tr></thead>
+            <tbody id="expensesBody"></tbody>
+          </table>
+        </div>
+        <div class="cards" id="expensesCards"></div>
+        <div class="empty hidden" id="expensesEmpty"></div>
+      </div>
+    </section>
+
+    <!-- CUENTAS -->
+    <section class="view hidden" data-view="cuentas">
+      <div class="account-cards" id="accountCards"></div>
+      <div class="panel">
+        <div class="panel-head"><h2><svg class="icon"><use href="#i-users"/></svg>Resumen por persona</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Persona</th><th class="money">Cobrado EF</th><th class="money">Cobrado MP</th><th class="money">Gastos</th><th class="money">Saldo</th></tr></thead>
+            <tbody id="peopleBody"></tbody>
+          </table>
         </div>
       </div>
     </section>
   </main>
 
+  <button class="fab" type="button" data-action="new-order" aria-label="Nuevo pedido"><svg class="icon"><use href="#i-plus"/></svg></button>
+
+  <!-- Drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Nuevo pedido</h2>
+      <button class="icon-btn" type="button" data-action="close-drawer" aria-label="Cerrar"><svg class="icon"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="drawer-body">
+      <form class="form" id="orderForm" novalidate>
+        <input id="orderId" name="id" type="hidden">
+        <div class="row">
+          <label>Orden<input id="orderNumber" name="orderNumber" type="number" min="1" required></label>
+          <label>Fecha<input id="orderDate" name="date" type="date" required></label>
+        </div>
+        <label>Nombre y apellido<input name="customer" autocomplete="off" list="customersList" required></label>
+        <datalist id="customersList"></datalist>
+        <label>Teléfono (WhatsApp)<input name="phone" inputmode="tel" autocomplete="off" placeholder="Ej: 11 2345 6789"></label>
+        <label>Producto<textarea name="product" required placeholder="Ej: Body manga larga talle 3 – diseño sandía"></textarea></label>
+        <div class="row">
+          <label>Cantidad<input id="quantity" name="quantity" type="number" min="1" step="1" value="1" required></label>
+          <label>Precio unitario<input id="unitPrice" name="unitPrice" type="number" min="0" step="0.01" value="0" required></label>
+        </div>
+        <div class="field"><span>Estado del pago</span>
+          <div class="segmented" id="paidStatusGroup">
+            <input type="radio" name="paidStatus" id="ps-partial" value="partial" checked><label for="ps-partial">Con seña</label>
+            <input type="radio" name="paidStatus" id="ps-paid" value="paid"><label for="ps-paid">Abonado total</label>
+            <input type="radio" name="paidStatus" id="ps-pending" value="pending"><label for="ps-pending">Pendiente</label>
+          </div>
+        </div>
+        <div class="row">
+          <label><span id="depositLabel">Nueva seña / cobro</span><input id="deposit" name="deposit" type="number" min="0" step="0.01" value="0"></label>
+          <label>Cuenta del cobro
+            <select name="account" id="accountSelect" required></select>
+          </label>
+        </div>
+        <div class="field"><span>Estado del pedido</span>
+          <div class="status-picker" id="statusPicker"></div>
+        </div>
+        <div class="computed">
+          <div><span>Total a abonar</span><strong id="orderTotal">$0</strong></div>
+          <div><span>Cobrado</span><strong id="orderPaid">$0</strong></div>
+          <div><span>Resta abonar</span><strong id="orderPending">$0</strong></div>
+          <div class="progress"><div class="progress-track"><div class="progress-fill" id="orderProgress"></div></div></div>
+        </div>
+        <div class="history hidden" id="paymentHistory"></div>
+      </form>
+
+      <form class="form hidden" id="expenseForm" novalidate>
+        <div class="row">
+          <label>Fecha<input id="expenseDate" name="date" type="date" required></label>
+          <label>Cuenta
+            <select name="account" required>
+              <option value="MER">MER</option>
+              <option value="MARIAN">MARIAN</option>
+              <option value="COMPARTIDO">COMPARTIDO (mitad y mitad)</option>
+            </select>
+          </label>
+        </div>
+        <label>Concepto<input name="concept" list="conceptsList" autocomplete="off" required placeholder="Ej: Telas, envío, estampado"></label>
+        <datalist id="conceptsList"></datalist>
+        <div class="row">
+          <label>Efectivo<input name="cash" type="number" min="0" step="0.01" value="0"></label>
+          <label>Mercado Pago<input name="mp" type="number" min="0" step="0.01" value="0"></label>
+        </div>
+        <div class="computed" style="grid-template-columns:1fr"><div><span>Total del gasto</span><strong id="expenseTotal">$0</strong></div></div>
+      </form>
+    </div>
+    <div class="drawer-foot">
+      <button class="btn ghost" type="button" data-action="close-drawer">Cancelar</button>
+      <button class="btn" type="button" id="drawerSave"><svg class="icon"><use href="#i-check"/></svg><span id="drawerSaveLabel">Guardar pedido</span></button>
+    </div>
+  </aside>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
   <script>
-    const accounts = ["MARIAN MP", "MARIAN EF", "MER MP", "MER EF"];
+    // ------------------------------------------------------------ config
+    const TABS = ["panel", "pedidos", "tablero", "gastos", "cuentas"];
+    const ACCOUNTS = ["MARIAN MP", "MARIAN EF", "MER MP", "MER EF"];
+    const STATUSES = ["GRAFICA", "EN PAÑO", "PENDIENTE DE ENTREGA", "ENTREGA"];
+    const STATUS_LABEL = { "GRAFICA": "Gráfica", "EN PAÑO": "En paño", "PENDIENTE DE ENTREGA": "Pendiente de entrega", "ENTREGA": "Entregado" };
+    const STATUS_COLOR = { "GRAFICA": "#7E68B0", "EN PAÑO": "#C9A13B", "PENDIENTE DE ENTREGA": "#D9824A", "ENTREGA": "#5E9A59" };
+    const ACCOUNT_COLOR = { "MARIAN MP": "#4F78A8", "MARIAN EF": "#5E8F5A", "MER MP": "#7E9CC4", "MER EF": "#8DBB88" };
     const money = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
-    const dateFmt = new Intl.DateTimeFormat("es-AR");
-    const todayISO = () => new Date().toISOString().slice(0, 10);
+    const monthName = new Intl.DateTimeFormat("es-AR", { month: "long", year: "numeric" });
+    const longDate = new Intl.DateTimeFormat("es-AR", { weekday: "long", day: "numeric", month: "long" });
     const number = value => Number.parseFloat(value || 0) || 0;
-    let state = { orders: [], expenses: [] };
-
     const $ = id => document.getElementById(id);
-    const els = {
-      todayLabel: $("todayLabel"), message: $("message"), orderTitle: $("orderTitle"),
-      orderForm: $("orderForm"), expenseForm: $("expenseForm"), findForm: $("findForm"),
-      orderId: $("orderId"), orderNumber: $("orderNumber"), findOrderNumber: $("findOrderNumber"),
-      orderDate: $("orderDate"), expenseDate: $("expenseDate"), quantity: $("quantity"),
-      unitPrice: $("unitPrice"), deposit: $("deposit"), paidStatus: $("paidStatus"),
-      orderTotal: $("orderTotal"), orderPaid: $("orderPaid"), orderPending: $("orderPending"),
-      ordersBody: $("ordersBody"), expensesBody: $("expensesBody"), accountsBody: $("accountsBody"),
-      ordersEmpty: $("ordersEmpty"), expensesEmpty: $("expensesEmpty"),
-      mOrders: $("mOrders"), mSales: $("mSales"), mPaid: $("mPaid"), mPending: $("mPending"),
-      mExpenses: $("mExpenses"), mCashbox: $("mCashbox")
-    };
+    const statusClass = s => "st-" + String(s || "").replace("Ñ", "N").replace(/\s+/g, "-");
+    const pad = n => String(n).padStart(2, "0");
+    function todayISO() { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+    function parseISO(iso) { const [y, m, d] = String(iso || "").split("-").map(Number); return new Date(y, (m || 1) - 1, d || 1); }
+    function fmtDate(iso) { if (!iso) return "-"; const [y, m, d] = iso.split("-"); return `${d}/${m}/${y}`; }
+    function shortDate(iso) { if (!iso) return "-"; const [, m, d] = iso.split("-"); return `${d}/${m}`; }
+    function escapeHtml(value) { return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;"); }
+    function initials(name) { return String(name || "?").trim().split(/\s+/).slice(0, 2).map(p => p[0]).join("").toUpperCase() || "?"; }
+    function icon(name) { return `<svg class="icon"><use href="#i-${name}"/></svg>`; }
+    function normalizeText(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
 
+    // ------------------------------------------------------------ state
+    let state = { orders: [], expenses: [] };
+    const ui = { debtSort: "old", tab: "panel", search: "", month: "", status: "", pendingOnly: false, highlight: null, drawer: null, editing: null };
+    const pendingDeletes = new Map(); // key -> {kind,id,timer}
+
+    // ------------------------------------------------------------ api
     async function api(path, options = {}) {
-      const response = await fetch(path, {
-        ...options,
-        headers: { "Content-Type": "application/json", ...(options.headers || {}) }
-      });
+      let response;
+      try {
+        response = await fetch(path, { ...options, headers: { "Content-Type": "application/json", ...(options.headers || {}) } });
+      } catch {
+        throw new Error("No hay conexión con el servidor. Revisá la red y probá de nuevo.");
+      }
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || "No se pudo completar la accion");
+      if (response.status === 401 && !path.startsWith("/api/login")) { showLogin(); throw new Error("Tu sesión venció. Ingresá la clave de nuevo."); }
+      if (!response.ok) throw new Error(data.error || "No se pudo completar la acción");
       return data;
     }
 
-    async function loadData() {
-      state = await api("/api/data");
-      await setInitialDates();
-      render();
+    // ------------------------------------------------------------ toasts
+    function toast(message, type = "success", opts = {}) {
+      const duration = opts.duration || (type === "error" ? 6000 : 3500);
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      const ico = type === "success" ? "check" : type === "error" ? "alert" : "trash";
+      el.innerHTML = `<div class="t-ico">${icon(ico)}</div><div class="t-msg">${escapeHtml(message)}</div>${opts.action ? `<button type="button">${escapeHtml(opts.action)}</button>` : ""}<div class="bar-timer" style="animation-duration:${duration}ms"></div>`;
+      const close = () => { if (el.classList.contains("out")) return; el.classList.add("out"); setTimeout(() => el.remove(), 300); };
+      if (opts.action) el.querySelector("button").addEventListener("click", () => { opts.onAction?.(); close(); });
+      $("toasts").appendChild(el);
+      setTimeout(close, duration);
+      return close;
     }
 
-    async function setInitialDates() {
-      const today = todayISO();
-      if (!els.orderDate.value) els.orderDate.value = today;
-      if (!els.expenseDate.value) els.expenseDate.value = today;
-      els.todayLabel.textContent = `Fecha de trabajo: ${dateFmt.format(new Date())}`;
-      if (!els.orderId.value) {
-        const next = await api("/api/orders/next");
-        els.orderNumber.value = next.next;
+    // ------------------------------------------------------------ animated numbers
+    function animateValue(el, to, format) {
+      const from = el._value ?? 0;
+      el._value = to;
+      if (from === to) { el.textContent = format(to); return; }
+      const start = performance.now(), dur = 700;
+      cancelAnimationFrame(el._raf);
+      const step = now => {
+        const p = Math.min((now - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = format(from + (to - from) * eased);
+        if (p < 1) el._raf = requestAnimationFrame(step);
+      };
+      el._raf = requestAnimationFrame(step);
+    }
+
+    // ------------------------------------------------------------ filters
+    function visibleOrders() { return state.orders.filter(o => !pendingDeletes.has(`orders:${o.id}`)); }
+    function visibleExpenses() { return state.expenses.filter(e => !pendingDeletes.has(`expenses:${e.id}`)); }
+    function matchesSearch(fields) {
+      if (!ui.search) return true;
+      const hay = normalizeText(fields.join(" "));
+      return normalizeText(ui.search).split(/\s+/).every(word => hay.includes(word));
+    }
+    function filteredOrders(ignoreStatus = false) {
+      return visibleOrders().filter(o =>
+        (!ui.month || String(o.date).startsWith(ui.month)) &&
+        (ignoreStatus || !ui.status || o.orderStatus === ui.status) &&
+        (!ui.pendingOnly || o.pending > 0) &&
+        matchesSearch([o.orderNumber, o.customer, o.phone, o.product, STATUS_LABEL[o.orderStatus] || o.orderStatus]));
+    }
+    // El buscador filtra la lista de gastos, pero los totales usan todos los gastos del mes elegido.
+    function filteredExpenses(forList = false) {
+      return visibleExpenses().filter(e => (!ui.month || String(e.date).startsWith(ui.month)) && (!forList || matchesSearch([e.concept, e.account])));
+    }
+    function filtersActive() { return Boolean(ui.search || ui.month || ui.status || ui.pendingOnly); }
+
+    // ------------------------------------------------------------ render helpers
+    function paidPill(o) {
+      if (o.pending <= 0) return '<span class="pill ok">Abonado</span>';
+      if (o.deposit > 0) return '<span class="pill partial">Con seña</span>';
+      return '<span class="pill pending">Sin pago</span>';
+    }
+    function statusPill(s) { return `<span class="pill ${statusClass(s)}">${escapeHtml(STATUS_LABEL[s] || s)}</span>`; }
+    function progressBar(o, compact = false) {
+      const pct = o.total > 0 ? Math.min(100, Math.round((o.deposit / o.total) * 100)) : 0;
+      const tip = paymentAccountsText(o);
+      return `<div class="progress" title="${escapeHtml(tip)}">${compact ? "" : `<div class="progress-top">${paidPill(o)}<span class="muted">${money.format(o.deposit)} · ${pct}%</span></div>`}
+        <div class="progress-track"><div class="progress-fill ${pct >= 100 ? "full" : ""}" data-pct="${pct}"></div></div></div>`;
+    }
+    function paymentAccountsText(o) {
+      const entries = Object.entries(o.paymentsByAccount || {}).filter(([, v]) => number(v) > 0);
+      return entries.length ? entries.map(([a, v]) => `${a}: ${money.format(v)}`).join(" / ") : "Sin cobros";
+    }
+    function waLink(o) {
+      let digits = String(o.phone || "").replace(/\D/g, "");
+      if (!digits) return "";
+      if (digits.startsWith("00")) digits = digits.slice(2);
+      if (!digits.startsWith("54")) {
+        if (digits.startsWith("0")) digits = digits.slice(1);
+        digits = "549" + digits;
+      } else if (!digits.startsWith("549")) {
+        digits = "549" + digits.slice(2);
       }
+      const name = String(o.customer || "").trim().split(/\s+/)[0] || "";
+      const product = String(o.product || "").split(/\r?\n/)[0].slice(0, 60);
+      const stage = {
+        "GRAFICA": "está en la etapa de diseño 🎨",
+        "EN PAÑO": "ya está en producción 🧵",
+        "PENDIENTE DE ENTREGA": "¡ya está listo para entregar! 🎉",
+        "ENTREGA": "ya fue entregado. ¡Gracias por elegirnos! 💛"
+      }[o.orderStatus] || "está en proceso";
+      let msg = `¡Hola ${name}! Te escribimos de MerMarKids por tu pedido #${o.orderNumber} (${product}). Tu pedido ${stage}`;
+      if (o.pending > 0) msg += `\nTe resta abonar ${money.format(o.pending)}.`;
+      return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
+    }
+    function orderActions(o) {
+      const wa = waLink(o);
+      return `<div class="row-actions">
+        <a class="icon-btn wa" ${wa ? `href="${wa}" target="_blank" rel="noopener"` : 'aria-disabled="true" style="opacity:.35;pointer-events:none"'} title="${wa ? "Escribir por WhatsApp" : "Sin teléfono cargado"}">${icon("wa")}</a>
+        <button class="icon-btn" type="button" data-action="receipt" data-id="${o.id}" title="Comprobante">${icon("print")}</button>
+        <button class="icon-btn" type="button" data-action="edit-order" data-id="${o.id}" title="Editar">${icon("edit")}</button>
+        <button class="icon-btn del" type="button" data-action="delete-order" data-id="${o.id}" title="Borrar">${icon("trash")}</button>
+      </div>`;
+    }
+    function emptyState(el, show, text) {
+      el.classList.toggle("hidden", !show);
+      if (show) el.innerHTML = `${icon("search")}${escapeHtml(text)}`;
+    }
+    function flashClass(kind, id) { return ui.highlight && ui.highlight.kind === kind && String(ui.highlight.id) === String(id) ? "flash" : ""; }
+    function animateBars(root = document) {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        root.querySelectorAll("[data-pct]").forEach(el => { el.style.width = el.dataset.pct + "%"; });
+      }));
+    }
+
+    // ------------------------------------------------------------ render: metrics & charts
+    function renderMetrics(orders, expenses) {
+      const sales = orders.reduce((s, o) => s + o.total, 0);
+      const paid = orders.reduce((s, o) => s + o.deposit, 0);
+      const pending = orders.reduce((s, o) => s + o.pending, 0);
+      const exp = expenses.reduce((s, e) => s + e.total, 0);
+      const values = { orders: orders.length, sales, paid, pending, expenses: exp, cashbox: paid - exp, profit: sales - exp, avg: orders.length ? sales / orders.length : 0 };
+      document.querySelectorAll("[data-metric]").forEach(el => {
+        const key = el.dataset.metric;
+        animateValue(el, values[key], key === "orders" ? v => Math.round(v) : v => money.format(v));
+      });
+      const withDebt = orders.filter(o => o.pending > 0).length;
+      document.querySelector('[data-metric-sub="orders"]').textContent = `${orders.filter(o => o.orderStatus !== "ENTREGA").length} sin entregar`;
+      document.querySelector('[data-metric-sub="paid"]').textContent = sales ? `${Math.round(paid / sales * 100)}% del total` : "";
+      document.querySelector('[data-metric-sub="pending"]').textContent = withDebt ? `${withDebt} pedido${withDebt > 1 ? "s" : ""} con saldo` : "¡todo cobrado!";
+    }
+
+    function weekStart(iso) { const d = parseISO(iso); const day = (d.getDay() + 6) % 7; d.setDate(d.getDate() - day); return d; }
+    function isoOf(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+    function renderWeeklyChart(orders) {
+      const box = $("weeklyChart");
+      let end;
+      if (ui.month) { const [y, m] = ui.month.split("-").map(Number); end = new Date(y, m, 0); const t = parseISO(todayISO()); if (end > t) end = t; }
+      else end = parseISO(todayISO());
+      const lastStart = weekStart(isoOf(end));
+      const weeks = [];
+      for (let i = 7; i >= 0; i--) { const d = new Date(lastStart); d.setDate(d.getDate() - i * 7); weeks.push({ key: isoOf(d), label: `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`, total: 0, count: 0 }); }
+      const index = Object.fromEntries(weeks.map((w, i) => [w.key, i]));
+      orders.forEach(o => { const k = isoOf(weekStart(o.date)); if (k in index) { weeks[index[k]].total += o.total; weeks[index[k]].count++; } });
+      const max = Math.max(...weeks.map(w => w.total), 1);
+      if (!weeks.some(w => w.total)) { box.innerHTML = `<div class="empty">${icon("trend")}Sin ventas en estas semanas.</div>`; return; }
+      const W = 560, H = 220, pb = 26, pt = 22, gap = 14, bw = (W - gap * 7) / 8;
+      const compact = v => v >= 1e6 ? `$${(v / 1e6).toFixed(1).replace(".", ",")}M` : v >= 1e3 ? `$${Math.round(v / 1e3)}k` : `$${Math.round(v)}`;
+      box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ventas por semana">
+        <line x1="0" x2="${W}" y1="${H - pb}" y2="${H - pb}" stroke="#EADFD6"/>
+        ${weeks.map((w, i) => {
+          const h = Math.max((w.total / max) * (H - pb - pt), w.total ? 3 : 0);
+          const x = i * (bw + gap), y = H - pb - h;
+          return `<g><title>Semana del ${w.label}: ${money.format(w.total)} (${w.count} pedidos)</title>
+            <rect class="bar ${i === 7 ? "current" : ""}" x="${x}" y="${y}" width="${bw}" height="${h}" rx="8" style="animation-delay:${i * 50}ms"/>
+            ${w.total ? `<text class="bar-value" x="${x + bw / 2}" y="${y - 6}" text-anchor="middle">${compact(w.total)}</text>` : ""}
+            <text class="axis-label" x="${x + bw / 2}" y="${H - 8}" text-anchor="middle">${w.label}</text></g>`;
+        }).join("")}
+      </svg>`;
+    }
+
+    function renderStatusChart(orders) {
+      const box = $("statusChart");
+      const counts = STATUSES.map(s => ({ s, n: orders.filter(o => o.orderStatus === s).length }));
+      const total = counts.reduce((a, c) => a + c.n, 0);
+      if (!total) { box.innerHTML = `<div class="empty">${icon("box")}No hay pedidos para mostrar.</div>`; return; }
+      const r = 60, C = 2 * Math.PI * r;
+      let offset = 0;
+      const segs = counts.filter(c => c.n).map(c => {
+        const len = (c.n / total) * C;
+        const seg = `<circle class="seg" cx="75" cy="75" r="${r}" stroke="${STATUS_COLOR[c.s]}" stroke-dasharray="0 ${C}" data-dash="${len} ${C - len}" stroke-dashoffset="${-offset}" transform="rotate(-90 75 75)"><title>${STATUS_LABEL[c.s]}: ${c.n}</title></circle>`;
+        offset += len; return seg;
+      }).join("");
+      box.innerHTML = `<div class="donut-wrap">
+        <svg class="donut" viewBox="0 0 150 150"><circle cx="75" cy="75" r="${r}" fill="none" stroke="#F1E6DE" stroke-width="18"/>${segs}
+          <text class="donut-center" x="75" y="73" text-anchor="middle" font-size="28">${total}</text>
+          <text x="75" y="93" text-anchor="middle" font-size="11" fill="#8A7A70">pedidos</text></svg>
+        <div class="legend" style="flex:1">${counts.map(c => `<div><i style="background:${STATUS_COLOR[c.s]}"></i>${STATUS_LABEL[c.s]}<b>${c.n}</b></div>`).join("")}</div>
+      </div>`;
+      requestAnimationFrame(() => requestAnimationFrame(() => box.querySelectorAll("[data-dash]").forEach(el => el.setAttribute("stroke-dasharray", el.dataset.dash))));
+    }
+
+    function accountTotals(orders, expenses) {
+      const paid = Object.fromEntries(ACCOUNTS.map(a => [a, 0]));
+      const spent = Object.fromEntries(ACCOUNTS.map(a => [a, 0]));
+      orders.forEach(o => ACCOUNTS.forEach(a => { paid[a] += number((o.paymentsByAccount || {})[a]); }));
+      expenses.forEach(e => {
+        const people = e.account === "COMPARTIDO" ? ["MER", "MARIAN"] : [e.account];
+        const div = e.account === "COMPARTIDO" ? 2 : 1;
+        people.forEach(p => { spent[`${p} EF`] += number(e.cash) / div; spent[`${p} MP`] += number(e.mp) / div; });
+      });
+      return { paid, spent };
+    }
+
+    function renderAccountChart(orders, expenses) {
+      const { paid } = accountTotals(orders, expenses);
+      const max = Math.max(...Object.values(paid), 1);
+      $("accountChart").innerHTML = ACCOUNTS.map(a => `<div class="hbar-row">
+        <div class="hbar-top"><span><span class="pill ${a.includes("MP") ? "mp" : "cash"}">${a}</span></span><span>${money.format(paid[a])}</span></div>
+        <div class="hbar-track"><div class="hbar-fill" data-pct="${(paid[a] / max * 100).toFixed(1)}" style="background:${ACCOUNT_COLOR[a]}"></div></div></div>`).join("");
+      animateBars($("accountChart"));
+    }
+
+    function daysSince(iso) { return Math.max(0, Math.round((parseISO(todayISO()) - parseISO(iso)) / 86400000)); }
+    function ageBadge(iso) {
+      const d = daysSince(iso);
+      const cls = d > 30 ? "late" : d > 15 ? "warn" : "";
+      const text = d === 0 ? "hoy" : d === 1 ? "hace 1 día" : `hace ${d} días`;
+      return `<span class="age ${cls}" title="Pedido del ${fmtDate(iso)}">${text}</span>`;
+    }
+    function renderDebts(orders) {
+      const debts = orders.filter(o => o.pending > 0).sort((a, b) => ui.debtSort === "amount"
+        ? b.pending - a.pending
+        : String(a.date).localeCompare(String(b.date)) || a.orderNumber - b.orderNumber);
+      $("debtHint").textContent = debts.length || "";
+      document.querySelectorAll('[data-action="debt-sort"]').forEach(b => b.classList.toggle("active", b.dataset.sort === ui.debtSort));
+      const totalDebt = debts.reduce((a, o) => a + o.pending, 0);
+      $("debtList").innerHTML = debts.length ? `<div class="debt-list">` + debts.map(o => {
+        const wa = waLink(o);
+        return `<div class="debt-item"><div class="avatar">${escapeHtml(initials(o.customer))}</div>
+          <div class="info"><strong>${escapeHtml(o.customer)}</strong><small>#${o.orderNumber} · ${ageBadge(o.date)} ${statusPill(o.orderStatus)}</small></div>
+          <div class="amount">${money.format(o.pending)}</div>
+          ${wa ? `<a class="icon-btn wa" href="${wa}" target="_blank" rel="noopener" title="Recordar por WhatsApp">${icon("wa")}</a>` : ""}
+          <button class="icon-btn" type="button" data-action="edit-order" data-id="${o.id}" title="Registrar cobro">${icon("cash")}</button></div>`;
+      }).join("") + `</div><div class="debt-total"><span>${debts.length} pedido${debts.length > 1 ? "s" : ""} con saldo</span><span>${money.format(totalDebt)}</span>` : `<div class="empty">${icon("check")}¡No hay saldos pendientes!</div>`;
+    }
+
+    // ------------------------------------------------------------ render: lists
+    function renderOrders(orders) {
+      if (ui.pendingOnly && ui.ordersSort) {
+        orders = [...orders].sort((a, b) => ui.ordersSort === "amount" ? b.pending - a.pending : String(a.date).localeCompare(String(b.date)) || a.orderNumber - b.orderNumber);
+      }
+      $("ordersBody").innerHTML = orders.map(o => `
+        <tr class="${flashClass("order", o.id)}" data-row="orders:${o.id}">
+          <td class="order-no">#${escapeHtml(o.orderNumber)}</td>
+          <td>${fmtDate(o.date)}</td>
+          <td><strong>${escapeHtml(o.customer)}</strong>${o.phone ? `<div class="muted">${escapeHtml(o.phone)}</div>` : ""}</td>
+          <td class="product-cell"><div class="clip" title="${escapeHtml(o.product)}">${escapeHtml(o.product)}</div><div class="muted">× ${o.quantity}</div></td>
+          <td class="money"><strong>${money.format(o.total)}</strong><div class="muted">${money.format(o.unitPrice)} c/u</div></td>
+          <td>${progressBar(o)}</td>
+          <td class="money" style="color:${o.pending > 0 ? "var(--danger)" : "var(--ok)"};font-weight:600">${money.format(o.pending)}</td>
+          <td>${statusPill(o.orderStatus)}</td>
+          <td>${orderActions(o)}</td>
+        </tr>`).join("");
+      $("ordersCards").innerHTML = orders.map(o => `
+        <div class="ocard ${flashClass("order", o.id)}" data-row="orders:${o.id}">
+          <div class="ocard-head"><div><span class="order-no">#${o.orderNumber}</span> <span class="muted">· ${fmtDate(o.date)}</span><strong>${escapeHtml(o.customer)}</strong></div>${statusPill(o.orderStatus)}</div>
+          <div class="clip" style="font-size:13px">${escapeHtml(o.product)} <span class="muted">× ${o.quantity}</span></div>
+          ${progressBar(o)}
+          <div class="money-line"><span>Total <b>${money.format(o.total)}</b></span><span style="color:${o.pending > 0 ? "var(--danger)" : "var(--ok)"}">Resta <b>${money.format(o.pending)}</b></span></div>
+          ${orderActions(o)}
+        </div>`).join("");
+      $("ordersHint").textContent = `${orders.length} pedido${orders.length === 1 ? "" : "s"}`;
+      emptyState($("ordersEmpty"), !orders.length, visibleOrders().length ? "Ningún pedido coincide con los filtros." : "Todavía no hay pedidos cargados. ¡Cargá el primero!");
+      animateBars($("ordersBody")); animateBars($("ordersCards"));
+    }
+
+    function renderBoard() {
+      const orders = filteredOrders(true);
+      $("board").innerHTML = STATUSES.map(s => {
+        const items = orders.filter(o => o.orderStatus === s);
+        const total = items.reduce((a, o) => a + o.total, 0);
+        return `<div class="column" data-status="${s}">
+          <div class="column-head">${statusPill(s)}<span class="total">${items.length} · ${money.format(total)}</span></div>
+          <div class="kcards">${items.map(o => `
+            <div class="kcard ${flashClass("order", o.id)}" draggable="true" data-order="${o.id}">
+              <div class="kcard-top"><span class="order-no">#${o.orderNumber}</span><span>${shortDate(o.date)}</span></div>
+              <strong>${escapeHtml(o.customer)}</strong>
+              <div class="product clip">${escapeHtml(o.product)} <span class="muted">× ${o.quantity}</span></div>
+              ${progressBar(o, true)}
+              <div class="kcard-foot">
+                <select data-action="move-status" data-id="${o.id}" aria-label="Cambiar etapa">${STATUSES.map(x => `<option value="${x}" ${x === s ? "selected" : ""}>${STATUS_LABEL[x]}</option>`).join("")}</select>
+                <div class="row-actions">${o.pending > 0 ? `<span class="muted" style="color:var(--danger)">${money.format(o.pending)}</span>` : '<span class="pill ok">Pago</span>'}
+                <button class="icon-btn" type="button" data-action="edit-order" data-id="${o.id}" title="Editar">${icon("edit")}</button></div>
+              </div>
+            </div>`).join("") || `<div class="empty" style="padding:20px 8px">Soltá un pedido acá</div>`}
+          </div></div>`;
+      }).join("");
+      animateBars($("board"));
+    }
+
+    function renderExpenses(expenses) {
+      $("expensesBody").innerHTML = expenses.map(e => `
+        <tr class="${flashClass("expense", e.id)}" data-row="expenses:${e.id}">
+          <td>${fmtDate(e.date)}</td><td><strong>${escapeHtml(e.concept)}</strong></td>
+          <td class="money">${money.format(e.cash)}</td><td class="money">${money.format(e.mp)}</td>
+          <td><span class="pill neutral">${escapeHtml(e.account)}</span></td>
+          <td class="money">${money.format(e.mer)}</td><td class="money">${money.format(e.marian)}</td>
+          <td class="money"><strong>${money.format(e.total)}</strong></td>
+          <td><button class="icon-btn del" type="button" data-action="delete-expense" data-id="${e.id}" title="Borrar">${icon("trash")}</button></td>
+        </tr>`).join("");
+      $("expensesCards").innerHTML = expenses.map(e => `
+        <div class="ocard ${flashClass("expense", e.id)}" data-row="expenses:${e.id}">
+          <div class="ocard-head"><div><span class="muted">${fmtDate(e.date)}</span><strong>${escapeHtml(e.concept)}</strong></div><span class="pill neutral">${escapeHtml(e.account)}</span></div>
+          <div class="money-line"><span>EF ${money.format(e.cash)} · MP ${money.format(e.mp)}</span><b>${money.format(e.total)}</b></div>
+          <div class="row-actions"><button class="icon-btn del" type="button" data-action="delete-expense" data-id="${e.id}" title="Borrar">${icon("trash")}</button></div>
+        </div>`).join("");
+      const sum = expenses.reduce((a, e) => a + e.total, 0);
+      $("expensesHint").textContent = `${expenses.length} gasto${expenses.length === 1 ? "" : "s"} · ${money.format(sum)}`;
+      emptyState($("expensesEmpty"), !expenses.length, visibleExpenses().length ? "Ningún gasto coincide con los filtros." : "Todavía no hay gastos cargados.");
+    }
+
+    function renderAccounts(orders, expenses) {
+      const { paid, spent } = accountTotals(orders, expenses);
+      $("accountCards").innerHTML = ACCOUNTS.map((a, i) => {
+        const saldo = paid[a] - spent[a];
+        return `<div class="acard" style="animation-delay:${i * 60}ms"><span class="pill ${a.includes("MP") ? "mp" : "cash"}">${a}</span>
+          <div class="saldo ${saldo < 0 ? "neg" : ""}">${money.format(saldo)}</div>
+          <div class="line"><span>Cobrado</span><b>${money.format(paid[a])}</b></div>
+          <div class="line"><span>Gastos</span><b>${money.format(spent[a])}</b></div></div>`;
+      }).join("");
+      $("peopleBody").innerHTML = ["MER", "MARIAN"].map(p => {
+        const ef = paid[`${p} EF`], mp = paid[`${p} MP`], g = spent[`${p} EF`] + spent[`${p} MP`];
+        return `<tr><td><div style="display:flex;gap:10px;align-items:center"><div class="avatar">${p[0]}</div><strong>${p}</strong></div></td>
+          <td class="money">${money.format(ef)}</td><td class="money">${money.format(mp)}</td><td class="money">${money.format(g)}</td>
+          <td class="money" style="font-weight:700;color:${ef + mp - g < 0 ? "var(--danger)" : "var(--ok)"}">${money.format(ef + mp - g)}</td></tr>`;
+      }).join("");
+    }
+
+    function renderFilters() {
+      const months = new Set([...state.orders, ...state.expenses].map(x => String(x.date).slice(0, 7)).filter(Boolean));
+      months.add(todayISO().slice(0, 7));
+      const sorted = [...months].sort().reverse();
+      const sel = $("monthFilter");
+      sel.innerHTML = `<option value="">Todos los meses</option>` + sorted.map(m => {
+        const [y, mo] = m.split("-").map(Number);
+        const label = monthName.format(new Date(y, mo - 1, 1));
+        return `<option value="${m}" ${m === ui.month ? "selected" : ""}>${label.charAt(0).toUpperCase() + label.slice(1)}</option>`;
+      }).join("");
+      $("clearFilters").classList.toggle("hidden", !filtersActive());
+      $("pendingToggle").classList.toggle("on", ui.pendingOnly);
+      const note = $("filterNote");
+      if (filtersActive()) {
+        const parts = [];
+        if (ui.month) parts.push(sel.options[sel.selectedIndex]?.text);
+        if (ui.status) parts.push(STATUS_LABEL[ui.status]);
+        if (ui.pendingOnly) parts.push("con saldo pendiente");
+        if (ui.search) parts.push(`“${ui.search}”`);
+        note.textContent = `Mostrando: ${parts.join(" · ")}. Los totales y gráficos respetan estos filtros.`;
+        note.classList.remove("hidden");
+      } else note.classList.add("hidden");
+    }
+
+    function render() {
+      const orders = filteredOrders();
+      const expenses = filteredExpenses();
+      const expenseList = filteredExpenses(true);
+      renderFilters();
+      $("countOrders").textContent = orders.length;
+      $("countExpenses").textContent = expenseList.length;
+      renderMetrics(orders, expenses);
+      renderWeeklyChart(orders);
+      renderStatusChart(orders);
+      renderDebts(orders);
+      renderAccountChart(orders, expenses);
+      renderOrders(orders);
+      renderBoard();
+      renderExpenses(expenseList);
+      renderAccounts(orders, expenses);
+      const datalist = [...new Set(state.orders.map(o => o.customer))].slice(0, 200);
+      $("customersList").innerHTML = datalist.map(c => `<option value="${escapeHtml(c)}">`).join("");
+      $("conceptsList").innerHTML = [...new Set(state.expenses.map(e => e.concept))].slice(0, 200).map(c => `<option value="${escapeHtml(c)}">`).join("");
+    }
+
+    function highlight(kind, id) {
+      ui.highlight = { kind, id };
+      clearTimeout(highlight.timer);
+      highlight.timer = setTimeout(() => { ui.highlight = null; }, 2600);
+    }
+
+    // ------------------------------------------------------------ data
+    async function loadData(showToast = false) {
+      state = await api("/api/data");
+      render();
+      if (showToast) toast("Datos actualizados", "success", { duration: 2000 });
+    }
+
+    // ------------------------------------------------------------ tabs
+    function setTab(tab) {
+      ui.tab = tab;
+      document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll("[data-view]").forEach(v => {
+        const show = v.dataset.view === tab;
+        v.classList.toggle("hidden", !show);
+        if (show) { v.style.animation = "none"; v.offsetHeight; v.style.animation = ""; animateBars(v); }
+      });
+      if (location.hash !== "#" + tab) history.replaceState(null, "", "#" + tab);
+    }
+
+    // ------------------------------------------------------------ drawer
+    function openDrawer(kind) {
+      ui.drawer = kind;
+      $("orderForm").classList.toggle("hidden", kind !== "order");
+      $("expenseForm").classList.toggle("hidden", kind !== "expense");
+      $("drawerSaveLabel").textContent = kind === "order" ? "Guardar pedido" : "Guardar gasto";
+      $("drawer").classList.add("open"); $("overlay").classList.add("open");
+      $("drawer").setAttribute("aria-hidden", "false");
+      setTimeout(() => { const f = kind === "order" ? $("orderForm").customer : $("expenseForm").concept; f?.focus({ preventScroll: true }); }, 320);
+    }
+    function closeDrawer() {
+      ui.drawer = null;
+      $("drawer").classList.remove("open"); $("overlay").classList.remove("open");
+      $("drawer").setAttribute("aria-hidden", "true");
+    }
+
+    function fillSelects() {
+      $("accountSelect").innerHTML = ACCOUNTS.map(a => `<option value="${a}">${a}</option>`).join("");
+      $("statusPicker").innerHTML = STATUSES.map((s, i) => `<input type="radio" name="orderStatus" id="os-${i}" value="${s}"><label for="os-${i}" class="${statusClass(s)}">${STATUS_LABEL[s]}</label>`).join("");
+      $("statusFilter").innerHTML = `<option value="">Todos los estados</option>` + STATUSES.map(s => `<option value="${s}">${STATUS_LABEL[s]}</option>`).join("");
+    }
+
+    async function newOrder() {
+      ui.editing = null;
+      const f = $("orderForm");
+      f.reset();
+      f.querySelectorAll(".field-error").forEach(el => el.classList.remove("field-error"));
+      $("orderId").value = "";
+      $("orderDate").value = todayISO();
+      $("quantity").value = 1; $("unitPrice").value = 0; $("deposit").value = 0;
+      f.querySelector('[name="paidStatus"][value="partial"]').checked = true;
+      f.querySelector('[name="orderStatus"][value="PENDIENTE DE ENTREGA"]').checked = true;
+      $("drawerTitle").textContent = "Nuevo pedido";
+      $("depositLabel").textContent = "Seña / cobro";
+      $("paymentHistory").classList.add("hidden");
       updateOrderPreview();
+      openDrawer("order");
+      try { $("orderNumber").value = (await api("/api/orders/next")).next; } catch (e) { toast(e.message, "error"); }
     }
 
-    function showMessage(text, isError = false) {
-      els.message.textContent = text;
-      els.message.style.color = isError ? "#b42318" : "#0f766e";
-      els.message.classList.remove("hidden");
-      clearTimeout(showMessage.timer);
-      showMessage.timer = setTimeout(() => els.message.classList.add("hidden"), 4500);
+    function editOrder(id) {
+      const o = state.orders.find(x => String(x.id) === String(id));
+      if (!o) return;
+      ui.editing = o;
+      const f = $("orderForm");
+      f.querySelectorAll(".field-error").forEach(el => el.classList.remove("field-error"));
+      $("orderId").value = o.id;
+      f.orderNumber.value = o.orderNumber; f.date.value = o.date; f.customer.value = o.customer; f.phone.value = o.phone || "";
+      f.product.value = o.product; f.quantity.value = o.quantity; f.unitPrice.value = o.unitPrice; f.deposit.value = 0;
+      f.account.value = ACCOUNTS.includes(o.account) ? o.account : ACCOUNTS[0];
+      const ps = o.pending <= 0 ? "paid" : "partial";
+      f.querySelector(`[name="paidStatus"][value="${ps}"]`).checked = true;
+      const st = f.querySelector(`[name="orderStatus"][value="${o.orderStatus}"]`) || f.querySelector('[name="orderStatus"][value="PENDIENTE DE ENTREGA"]');
+      st.checked = true;
+      $("drawerTitle").textContent = `Pedido #${o.orderNumber}`;
+      $("depositLabel").textContent = "Nuevo cobro a registrar";
+      const hist = $("paymentHistory");
+      hist.innerHTML = `<h3>Cobros registrados</h3>` + ((o.payments || []).length
+        ? o.payments.map(p => `<div><span>${fmtDate(p.date)}</span><span class="pill ${p.account.includes("MP") ? "mp" : "cash"}">${escapeHtml(p.account)}</span><b>${money.format(p.amount)}</b></div>`).join("")
+        : `<div><span class="muted">Todavía no hay cobros.</span></div>`);
+      hist.classList.remove("hidden");
+      updateOrderPreview();
+      openDrawer("order");
     }
 
+    function paidStatusValue() { return $("orderForm").querySelector('[name="paidStatus"]:checked')?.value || "partial"; }
     function getOrderNumbers() {
-      const total = number(els.quantity.value) * number(els.unitPrice.value);
-      const editing = state.orders.find(item => String(item.id) === String(els.orderId.value));
-      const currentPaid = editing ? number(editing.deposit) : 0;
-      let newPayment = number(els.deposit.value);
-      if (els.paidStatus.value === "paid") newPayment = Math.max(total - currentPaid, 0);
-      if (els.paidStatus.value === "pending") newPayment = 0;
+      const total = number($("quantity").value) * number($("unitPrice").value);
+      const currentPaid = ui.editing ? number(ui.editing.deposit) : 0;
+      let newPayment = number($("deposit").value);
+      const ps = paidStatusValue();
+      if (ps === "paid") newPayment = Math.max(total - currentPaid, 0);
+      if (ps === "pending") newPayment = 0;
       newPayment = Math.min(Math.max(newPayment, 0), Math.max(total - currentPaid, 0));
       const paid = Math.min(currentPaid + newPayment, total);
       return { total, paid, newPayment, pending: Math.max(total - paid, 0) };
     }
-
     function updateOrderPreview() {
       const { total, paid, newPayment, pending } = getOrderNumbers();
-      if (els.paidStatus.value === "paid" && number(els.deposit.value) !== newPayment) els.deposit.value = newPayment.toFixed(2);
-      if (els.paidStatus.value === "pending" && number(els.deposit.value) !== 0) els.deposit.value = "0";
-      els.orderTotal.textContent = money.format(total);
-      els.orderPaid.textContent = money.format(paid);
-      els.orderPending.textContent = money.format(pending);
+      const ps = paidStatusValue();
+      if (ps === "paid" && number($("deposit").value) !== newPayment) $("deposit").value = newPayment.toFixed(2);
+      if (ps === "pending" && number($("deposit").value) !== 0) $("deposit").value = "0";
+      $("deposit").readOnly = ps !== "partial";
+      animateValue($("orderTotal"), total, v => money.format(v));
+      animateValue($("orderPaid"), paid, v => money.format(v));
+      animateValue($("orderPending"), pending, v => money.format(v));
+      const pct = total > 0 ? Math.min(100, paid / total * 100) : 0;
+      $("orderProgress").style.width = pct + "%";
+      $("orderProgress").classList.toggle("full", pct >= 100);
+    }
+    function updateExpensePreview() {
+      const f = $("expenseForm");
+      animateValue($("expenseTotal"), number(f.cash.value) + number(f.mp.value), v => money.format(v));
     }
 
-    function formPayload(form) {
-      return Object.fromEntries(new FormData(form).entries());
-    }
-
-    async function saveOrder(event) {
-      event.preventDefault();
-      try {
-        const payload = formPayload(els.orderForm);
-        const id = els.orderId.value;
-        if (id) {
-          await api(`/api/orders/${id}`, { method: "PUT", body: JSON.stringify(payload) });
-          showMessage("Pedido actualizado.");
-        } else {
-          await api("/api/orders", { method: "POST", body: JSON.stringify(payload) });
-          showMessage("Pedido guardado.");
-        }
-        resetOrderForm();
-        await loadData();
-      } catch (error) {
-        showMessage(error.message, true);
-      }
-    }
-
-    async function saveExpense(event) {
-      event.preventDefault();
-      try {
-        await api("/api/expenses", { method: "POST", body: JSON.stringify(formPayload(els.expenseForm)) });
-        els.expenseForm.reset();
-        els.expenseDate.value = todayISO();
-        showMessage("Gasto guardado.");
-        await loadData();
-      } catch (error) {
-        showMessage(error.message, true);
-      }
-    }
-
-    async function findOrder(event) {
-      event.preventDefault();
-      const orderNumber = els.findOrderNumber.value.trim();
-      if (!orderNumber) return;
-      try {
-        const item = await api(`/api/orders/find?orderNumber=${encodeURIComponent(orderNumber)}`);
-        fillOrderForm(item);
-        showMessage(`Pedido ${item.orderNumber} listo para modificar.`);
-      } catch (error) {
-        showMessage(error.message, true);
-      }
-    }
-
-    function fillOrderForm(item) {
-      els.orderTitle.textContent = `Modificar pedido ${item.orderNumber}`;
-      els.orderId.value = item.id;
-      els.orderForm.orderNumber.value = item.orderNumber;
-      els.orderForm.date.value = item.date;
-      els.orderForm.customer.value = item.customer;
-      els.orderForm.phone.value = item.phone || "";
-      els.orderForm.product.value = item.product;
-      els.orderForm.quantity.value = item.quantity;
-      els.orderForm.unitPrice.value = item.unitPrice;
-      els.orderForm.deposit.value = 0;
-      els.orderForm.account.value = item.account;
-      els.orderForm.paidStatus.value = item.paidStatus;
-      els.orderForm.orderStatus.value = item.orderStatus || "PENDIENTE DE ENTREGA";
-      updateOrderPreview();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    async function resetOrderForm() {
-      els.orderTitle.textContent = "Nuevo pedido";
-      els.orderForm.reset();
-      els.orderId.value = "";
-      els.orderDate.value = todayISO();
-      els.quantity.value = 1;
-      els.unitPrice.value = 0;
-      els.deposit.value = 0;
-      els.paidStatus.value = "partial";
-      els.orderForm.orderStatus.value = "PENDIENTE DE ENTREGA";
-      const next = await api("/api/orders/next");
-      els.orderNumber.value = next.next;
-      updateOrderPreview();
-    }
-
-    async function deleteItem(kind, id) {
-      const label = kind === "orders" ? "pedido" : "gasto";
-      if (!confirm(`¿Borrar este ${label}?`)) return;
-      await api(`/api/${kind}/${id}`, { method: "DELETE" });
-      await loadData();
-    }
-
-    function accountType(account) { return account.includes("MP") ? "mp" : "cash"; }
-    function paidLabel(item) {
-      if (item.pending <= 0) return '<span class="pill ok">Abonado</span>';
-      if (item.paidStatus === "pending") return '<span class="pill pending">Pendiente</span>';
-      return '<span class="pill pending">Con seña</span>';
-    }
-    function escapeHtml(value) {
-      return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
-    }
-    function ticketLine(label, value) {
-      return `${label.padEnd(10, " ")}: ${value}`;
-    }
-    function paymentText(item) {
-      if (item.pending <= 0) return "Abonado total";
-      if (item.deposit > 0) return "Con seña";
-      return "Aun no pago";
-    }
-    function paymentAccountsText(item) {
-      const entries = Object.entries(item.paymentsByAccount || {}).filter(([, value]) => number(value) > 0);
-      return entries.length ? entries.map(([account, value]) => `${account}: ${money.format(value)}`).join(" / ") : "-";
-    }
-    function downloadOrderTicket(item) {
-      if (!item) return;
-      const separator = "-".repeat(34);
-      const productLines = String(item.product || "").split(/\r?\n/).map(line => `  ${line}`).join("\n");
-      const paymentLines = (item.payments || []).map(payment => `  ${payment.date} ${payment.account} ${money.format(payment.amount)}`);
-      const ticket = [
-        "          MERMARKIDS",
-        "       COMPROBANTE DE PEDIDO",
-        separator,
-        ticketLine("Orden", item.orderNumber),
-        ticketLine("Fecha", item.date),
-        ticketLine("Cliente", item.customer),
-        separator,
-        "Producto:",
-        productLines || "  -",
-        ticketLine("Cant.", item.quantity),
-        ticketLine("Precio", money.format(item.unitPrice)),
-        ticketLine("Total", money.format(item.total)),
-        separator,
-        ticketLine("Seña EF", money.format(item.depositCash || 0)),
-        ticketLine("Seña MP", money.format(item.depositMp || 0)),
-        ticketLine("Cobrado", money.format(item.deposit)),
-        ticketLine("Resta", money.format(item.pending)),
-        ticketLine("Pago", paymentText(item)),
-        "Pagos:",
-        ...(paymentLines.length ? paymentLines : ["  -"]),
-        separator,
-        "Gracias por tu compra"
-      ].join("\n");
-      const blob = new Blob([ticket], { type: "text/plain;charset=utf-8" });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = `comprobante_orden_${item.orderNumber}.txt`;
-      link.click();
-      URL.revokeObjectURL(link.href);
-    }
-
-    function renderOrders() {
-      els.ordersBody.innerHTML = state.orders.map(item => `
-        <tr>
-          <td>${escapeHtml(item.orderNumber)}</td><td>${escapeHtml(item.date)}</td><td>${escapeHtml(item.customer)}</td>
-          <td>${escapeHtml(item.product)}</td><td class="money">${item.quantity}</td><td class="money">${money.format(item.unitPrice)}</td>
-          <td class="money">${money.format(item.total)}</td><td class="money">${money.format(item.depositCash || 0)}</td>
-          <td class="money">${money.format(item.depositMp || 0)}</td><td class="money">${money.format(item.deposit)}</td>
-          <td class="money">${money.format(item.pending)}</td><td title="${escapeHtml(paymentAccountsText(item))}">${paidLabel(item)}</td><td>${escapeHtml(item.orderStatus)}</td>
-          <td><div class="row-actions"><button class="secondary" type="button" data-edit="${item.id}">Editar</button><button class="secondary" type="button" data-download-order="${item.id}">Descargar</button><button class="danger" type="button" data-delete-orders="${item.id}">Borrar</button></div></td>
-        </tr>`).join("");
-      els.ordersEmpty.classList.toggle("hidden", state.orders.length > 0);
-    }
-
-    function renderExpenses() {
-      els.expensesBody.innerHTML = state.expenses.map(item => `
-        <tr>
-          <td>${escapeHtml(item.date)}</td><td>${escapeHtml(item.concept)}</td><td class="money">${money.format(item.cash)}</td>
-          <td class="money">${money.format(item.mp)}</td><td>${escapeHtml(item.account)}</td><td class="money">${money.format(item.mer)}</td>
-          <td class="money">${money.format(item.marian)}</td><td class="money">${money.format(item.total)}</td>
-          <td><button class="danger" type="button" data-delete-expenses="${item.id}">Borrar</button></td>
-        </tr>`).join("");
-      els.expensesEmpty.classList.toggle("hidden", state.expenses.length > 0);
-    }
-
-    function renderAccounts() {
-      const expensesByAccount = Object.fromEntries(accounts.map(account => [account, 0]));
-      state.expenses.forEach(item => {
-        const people = item.account === "COMPARTIDO" ? ["MER", "MARIAN"] : [item.account];
-        const divisor = item.account === "COMPARTIDO" ? 2 : 1;
-        people.forEach(person => {
-          expensesByAccount[`${person} EF`] += number(item.cash) / divisor;
-          expensesByAccount[`${person} MP`] += number(item.mp) / divisor;
-        });
+    function validate(form, rules) {
+      let firstError = null;
+      form.querySelectorAll(".field-error").forEach(el => el.classList.remove("field-error"));
+      rules.forEach(([name, check, msg]) => {
+        const el = form.elements[name];
+        if (!check(el.value)) { el.classList.add("field-error"); if (!firstError) firstError = { el, msg }; }
       });
-
-      els.accountsBody.innerHTML = accounts.map(account => {
-        const paid = state.orders.reduce((sum, item) => sum + number((item.paymentsByAccount || {})[account]), 0);
-        const expenses = expensesByAccount[account] || 0;
-        return `<tr><td><span class="pill ${accountType(account)}">${account}</span></td><td class="money">${money.format(paid)}</td><td class="money">${money.format(expenses)}</td><td class="money">${money.format(paid - expenses)}</td></tr>`;
-      }).join("");
+      if (firstError) { firstError.el.focus(); toast(firstError.msg, "error"); return false; }
+      return true;
     }
 
-    function renderMetrics() {
-      const sales = state.orders.reduce((sum, item) => sum + item.total, 0);
-      const paid = state.orders.reduce((sum, item) => sum + item.deposit, 0);
-      const pending = state.orders.reduce((sum, item) => sum + item.pending, 0);
-      const expenses = state.expenses.reduce((sum, item) => sum + item.total, 0);
-      els.mOrders.textContent = state.orders.length;
-      els.mSales.textContent = money.format(sales);
-      els.mPaid.textContent = money.format(paid);
-      els.mPending.textContent = money.format(pending);
-      els.mExpenses.textContent = money.format(expenses);
-      els.mCashbox.textContent = money.format(paid - expenses);
+    async function saveOrder() {
+      const f = $("orderForm");
+      const ok = validate(f, [
+        ["orderNumber", v => Number(v) > 0, "Completá un número de orden válido."],
+        ["date", v => Boolean(v), "Elegí la fecha del pedido."],
+        ["customer", v => v.trim().length > 0, "Falta el nombre del cliente."],
+        ["product", v => v.trim().length > 0, "Falta el producto."],
+        ["quantity", v => Number(v) > 0, "La cantidad tiene que ser mayor a cero."],
+        ["unitPrice", v => v !== "" && Number(v) >= 0, "Revisá el precio unitario."]
+      ]);
+      if (!ok) return;
+      const payload = Object.fromEntries(new FormData(f).entries());
+      const id = $("orderId").value;
+      const btn = $("drawerSave"); btn.disabled = true;
+      try {
+        const saved = id
+          ? await api(`/api/orders/${id}`, { method: "PUT", body: JSON.stringify(payload) })
+          : await api("/api/orders", { method: "POST", body: JSON.stringify(payload) });
+        highlight("order", saved.id);
+        closeDrawer();
+        toast(id ? `Pedido #${saved.orderNumber} actualizado` : `Pedido #${saved.orderNumber} guardado`);
+        await loadData();
+      } catch (e) {
+        if (/orden/i.test(e.message)) $("orderNumber").classList.add("field-error");
+        toast(e.message, "error");
+      } finally { btn.disabled = false; }
     }
 
-    function render() {
-      renderOrders();
-      renderExpenses();
-      renderAccounts();
-      renderMetrics();
+    function newExpense() {
+      const f = $("expenseForm");
+      f.reset();
+      f.querySelectorAll(".field-error").forEach(el => el.classList.remove("field-error"));
+      $("expenseDate").value = todayISO();
+      $("drawerTitle").textContent = "Nuevo gasto";
+      updateExpensePreview();
+      openDrawer("expense");
     }
 
-    function csvCell(value) { return `"${String(value ?? "").replace(/"/g, '""')}"`; }
+    async function saveExpense() {
+      const f = $("expenseForm");
+      const ok = validate(f, [
+        ["date", v => Boolean(v), "Elegí la fecha del gasto."],
+        ["concept", v => v.trim().length > 0, "Falta el concepto del gasto."],
+        ["cash", () => number(f.cash.value) + number(f.mp.value) > 0, "Cargá un importe en efectivo o Mercado Pago."]
+      ]);
+      if (!ok) return;
+      const btn = $("drawerSave"); btn.disabled = true;
+      try {
+        const saved = await api("/api/expenses", { method: "POST", body: JSON.stringify(Object.fromEntries(new FormData(f).entries())) });
+        highlight("expense", saved.id);
+        closeDrawer();
+        toast("Gasto guardado");
+        await loadData();
+      } catch (e) { toast(e.message, "error"); } finally { btn.disabled = false; }
+    }
+
+    // ------------------------------------------------------------ status changes
+    async function changeStatus(id, status) {
+      const o = state.orders.find(x => String(x.id) === String(id));
+      if (!o || o.orderStatus === status) return;
+      const previous = o.orderStatus;
+      o.orderStatus = status;
+      highlight("order", id);
+      render();
+      try {
+        await api(`/api/orders/${id}/status`, { method: "PATCH", body: JSON.stringify({ orderStatus: status }) });
+        toast(`#${o.orderNumber} pasó a “${STATUS_LABEL[status]}”`, "success", { duration: 2500 });
+      } catch (e) {
+        o.orderStatus = previous; render(); toast(e.message, "error");
+      }
+    }
+
+    // ------------------------------------------------------------ delete with undo
+    function scheduleDelete(kind, id) {
+      const key = `${kind}:${id}`;
+      const label = kind === "orders" ? `Pedido #${state.orders.find(o => String(o.id) === String(id))?.orderNumber ?? ""} borrado` : "Gasto borrado";
+      const rows = document.querySelectorAll(`[data-row="${key}"]`);
+      rows.forEach(r => r.classList.add("leaving"));
+      setTimeout(() => {
+        const timer = setTimeout(() => commitDelete(key), 6000);
+        pendingDeletes.set(key, { kind, id, timer });
+        render();
+        toast(label, "info", { action: "Deshacer", duration: 6000, onAction: () => {
+          const p = pendingDeletes.get(key); if (!p) return;
+          clearTimeout(p.timer); pendingDeletes.delete(key); render(); toast("Listo, lo recuperamos", "success", { duration: 2000 });
+        } });
+      }, 250);
+    }
+    async function commitDelete(key) {
+      const p = pendingDeletes.get(key); if (!p) return;
+      try { await api(`/api/${p.kind}/${p.id}`, { method: "DELETE" }); pendingDeletes.delete(key); await loadData(); }
+      catch (e) { pendingDeletes.delete(key); render(); toast(`No se pudo borrar: ${e.message}`, "error"); }
+    }
+    window.addEventListener("beforeunload", () => {
+      pendingDeletes.forEach(p => { clearTimeout(p.timer); fetch(`/api/${p.kind}/${p.id}`, { method: "DELETE", keepalive: true }); });
+    });
+
+    // ------------------------------------------------------------ receipt
+    function openReceipt(id) {
+      const o = state.orders.find(x => String(x.id) === String(id));
+      if (!o) return;
+      const w = window.open("", "_blank");
+      if (!w) { toast("El navegador bloqueó la ventana del comprobante. Permití las ventanas emergentes.", "error"); return; }
+      const logo = new URL("assets/mermarkids.png", location.href).href;
+      const payments = (o.payments || []).map(p => `<tr><td>${fmtDate(p.date)}</td><td>${escapeHtml(p.account)}</td><td class="r">${money.format(p.amount)}</td></tr>`).join("") || `<tr><td colspan="3">Sin cobros registrados</td></tr>`;
+      w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Comprobante #${o.orderNumber} - MerMarKids</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+        <style>
+          body{font-family:Inter,system-ui,sans-serif;color:#3E2F28;background:#F7F1EC;margin:0;padding:30px}
+          .sheet{max-width:620px;margin:0 auto;background:#fff;border-radius:20px;padding:34px;box-shadow:0 10px 30px rgba(110,84,70,.12)}
+          .head{display:flex;align-items:center;gap:18px;border-bottom:2px dashed #EADFD6;padding-bottom:18px}
+          .head img{width:90px;height:90px;border-radius:50%;object-fit:cover}
+          h1{font-family:Quicksand,sans-serif;margin:0;color:#6E5446;font-size:24px} .muted{color:#8A7A70;font-size:13px}
+          .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+          .grid div{background:#FBF7F3;border-radius:12px;padding:10px 12px}.grid span{display:block;font-size:11px;color:#8A7A70;font-weight:600;text-transform:uppercase}
+          table{width:100%;border-collapse:collapse;margin:8px 0 18px}td,th{padding:9px 6px;border-bottom:1px solid #EADFD6;text-align:left;font-size:14px}th{font-size:11px;color:#8A7A70;text-transform:uppercase}
+          .r{text-align:right}.tot td{font-weight:700;border:0}.due{color:#B9553E}.ok{color:#4F8A4A}
+          h3{font-family:Quicksand,sans-serif;color:#6E5446;margin:16px 0 4px}
+          .thanks{text-align:center;font-family:Quicksand,sans-serif;color:#8C6F60;font-weight:700;margin-top:20px}
+          .actions{text-align:center;margin:20px 0 0}.actions button{background:#8C6F60;color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:700;cursor:pointer;font-size:14px}
+          @media print{body{background:#fff;padding:0}.sheet{box-shadow:none}.actions{display:none}}
+        </style></head><body><div class="sheet">
+        <div class="head"><img src="${logo}" alt="MerMarKids"><div><h1>Comprobante de pedido</h1><div class="muted">MerMarKids · Energía escorpiana en cada prenda</div></div></div>
+        <div class="grid"><div><span>Orden</span><b>#${o.orderNumber}</b></div><div><span>Fecha</span><b>${fmtDate(o.date)}</b></div>
+          <div><span>Cliente</span><b>${escapeHtml(o.customer)}</b></div><div><span>Estado</span><b>${escapeHtml(STATUS_LABEL[o.orderStatus] || o.orderStatus)}</b></div></div>
+        <table><thead><tr><th>Producto</th><th class="r">Cant.</th><th class="r">Precio</th><th class="r">Subtotal</th></tr></thead>
+          <tbody><tr><td>${escapeHtml(o.product).replace(/\n/g, "<br>")}</td><td class="r">${o.quantity}</td><td class="r">${money.format(o.unitPrice)}</td><td class="r">${money.format(o.total)}</td></tr></tbody></table>
+        <h3>Pagos</h3>
+        <table><tbody>${payments}
+          <tr class="tot"><td colspan="2">Total</td><td class="r">${money.format(o.total)}</td></tr>
+          <tr class="tot"><td colspan="2">Abonado</td><td class="r ok">${money.format(o.deposit)}</td></tr>
+          <tr class="tot"><td colspan="2">Resta abonar</td><td class="r ${o.pending > 0 ? "due" : "ok"}">${money.format(o.pending)}</td></tr></tbody></table>
+        <div class="thanks">¡Gracias por tu compra! 💛</div>
+        <div class="actions"><button onclick="window.print()">Imprimir / Guardar como PDF</button></div>
+        </div></body></html>`);
+      w.document.close();
+    }
+
+    // ------------------------------------------------------------ CSV & backup
+    function csvCell(v) { return `"${String(v ?? "").replace(/"/g, '""')}"`; }
+    function download(blob, name) {
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob); link.download = name; link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    }
     function exportCsv(kind) {
       const isOrders = kind === "orders";
       const headers = isOrders
         ? ["ORDEN", "FECHA", "NOMBRE Y APELLIDO", "TELEFONO", "PRODUCTO", "CANTIDAD", "PRECIO UNITARIO", "TOTAL ABONAR", "SEÑA EF", "SEÑA MP", "SEÑA TOTAL", "CUENTAS SEÑAS", "RESTA ABONAR", "ABONO", "ESTADO PEDIDO"]
         : ["FECHA", "CONCEPTO", "EFECTIVO", "MP", "CUENTA", "TOTAL MER", "TOTAL MARIAN", "TOTAL CAJA"];
-      const rows = state[kind].map(item => isOrders
-        ? [item.orderNumber, item.date, item.customer, item.phone, item.product, item.quantity, item.unitPrice, item.total, item.depositCash || 0, item.depositMp || 0, item.deposit, paymentAccountsText(item), item.pending, item.paidStatus, item.orderStatus]
-        : [item.date, item.concept, item.cash, item.mp, item.account, item.mer, item.marian, item.total]);
-      const csv = [headers, ...rows].map(row => row.map(csvCell).join(";")).join("\n");
-      const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = isOrders ? "mermarkids_pedidos.csv" : "mermarkids_gastos.csv";
-      link.click();
-      URL.revokeObjectURL(link.href);
+      const items = isOrders ? filteredOrders() : filteredExpenses(true);
+      const rows = items.map(i => isOrders
+        ? [i.orderNumber, i.date, i.customer, i.phone, i.product, i.quantity, i.unitPrice, i.total, i.depositCash || 0, i.depositMp || 0, i.deposit, paymentAccountsText(i), i.pending, i.paidStatus, i.orderStatus]
+        : [i.date, i.concept, i.cash, i.mp, i.account, i.mer, i.marian, i.total]);
+      const csv = [headers, ...rows].map(r => r.map(csvCell).join(";")).join("\n");
+      download(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }), isOrders ? "mermarkids_pedidos.csv" : "mermarkids_gastos.csv");
+      toast(`Exportados ${rows.length} ${isOrders ? "pedidos" : "gastos"}${filtersActive() ? " (con filtros)" : ""}`);
+    }
+    async function downloadBackup() {
+      try {
+        const res = await fetch("/api/backup");
+        if (res.status === 401) { showLogin(); return; }
+        if (!res.ok) throw new Error("No se pudo generar el respaldo");
+        const name = (res.headers.get("Content-Disposition") || "").match(/filename="([^"]+)"/)?.[1] || "mermarkids-respaldo.sqlite3";
+        download(await res.blob(), name);
+        toast("Respaldo descargado. Guardalo en un lugar seguro.");
+      } catch (e) { toast(e.message, "error"); }
     }
 
-    els.orderForm.addEventListener("submit", saveOrder);
-    els.expenseForm.addEventListener("submit", saveExpense);
-    els.findForm.addEventListener("submit", findOrder);
-    $("newOrderBtn").addEventListener("click", () => resetOrderForm());
-    $("refreshBtn").addEventListener("click", loadData);
-    $("exportOrdersBtn").addEventListener("click", () => exportCsv("orders"));
-    $("exportExpensesBtn").addEventListener("click", () => exportCsv("expenses"));
-    [els.quantity, els.unitPrice, els.deposit, els.paidStatus].forEach(el => el.addEventListener("input", updateOrderPreview));
-    els.paidStatus.addEventListener("change", updateOrderPreview);
+    // ------------------------------------------------------------ session
+    let auth = { authRequired: false };
+    function showLogin() { $("loginScreen").classList.remove("hidden"); setTimeout(() => $("loginPassword").focus(), 50); }
+    async function login(event) {
+      event.preventDefault();
+      $("loginError").textContent = "";
+      try {
+        await api("/api/login", { method: "POST", body: JSON.stringify({ password: $("loginPassword").value }) });
+        $("loginScreen").classList.add("hidden");
+        $("loginPassword").value = "";
+        await loadData();
+        toast("¡Bienvenida!");
+      } catch (e) {
+        $("loginError").textContent = e.message;
+        $("loginPassword").classList.add("field-error");
+        setTimeout(() => $("loginPassword").classList.remove("field-error"), 400);
+      }
+    }
+    async function logout() {
+      await api("/api/logout", { method: "POST" }).catch(() => {});
+      state = { orders: [], expenses: [] }; render(); showLogin();
+    }
+    function setGreeting() {
+      const h = new Date().getHours();
+      const hello = h < 6 ? "¡Buenas noches" : h < 13 ? "¡Buen día" : h < 20 ? "¡Buenas tardes" : "¡Buenas noches";
+      const d = longDate.format(new Date());
+      $("greeting").textContent = `${hello}! Hoy es ${d}.`;
+    }
+
+    // ------------------------------------------------------------ events
     document.addEventListener("click", event => {
-      const editId = event.target.dataset.edit;
-      const downloadOrderId = event.target.dataset.downloadOrder;
-      const orderId = event.target.dataset.deleteOrders;
-      const expenseId = event.target.dataset.deleteExpenses;
-      if (editId) fillOrderForm(state.orders.find(item => String(item.id) === String(editId)));
-      if (downloadOrderId) downloadOrderTicket(state.orders.find(item => String(item.id) === String(downloadOrderId)));
-      if (orderId) deleteItem("orders", orderId);
-      if (expenseId) deleteItem("expenses", expenseId);
+      const menu = $("menu");
+      if (!event.target.closest(".menu-wrap")) menu.classList.add("hidden");
+      const target = event.target.closest("[data-action]");
+      if (!target || target.tagName === "SELECT") return;
+      const { action, id } = target.dataset;
+      if (target.closest("#menu")) menu.classList.add("hidden");
+      switch (action) {
+        case "new-order": newOrder(); break;
+        case "new-expense": newExpense(); break;
+        case "close-drawer": closeDrawer(); break;
+        case "edit-order": editOrder(id); break;
+        case "receipt": openReceipt(id); break;
+        case "delete-order": scheduleDelete("orders", id); break;
+        case "delete-expense": scheduleDelete("expenses", id); break;
+        case "refresh": loadData(true).catch(e => toast(e.message, "error")); break;
+        case "export-orders": exportCsv("orders"); break;
+        case "export-expenses": exportCsv("expenses"); break;
+        case "backup": downloadBackup(); break;
+        case "logout": logout(); break;
+        case "debt-sort": ui.debtSort = target.dataset.sort; render(); break;
+        case "show-debts":
+          ui.pendingOnly = true; ui.status = "";
+          $("pendingOnly").checked = true; $("statusFilter").value = "";
+          ui.ordersSort = ui.debtSort; render(); setTab("pedidos"); window.scrollTo({ top: 0, behavior: "smooth" }); break;
+      }
+    });
+    $("menuBtn").addEventListener("click", () => $("menu").classList.toggle("hidden"));
+    $("overlay").addEventListener("click", closeDrawer);
+    $("drawerSave").addEventListener("click", () => ui.drawer === "order" ? saveOrder() : saveExpense());
+    $("orderForm").addEventListener("submit", e => { e.preventDefault(); saveOrder(); });
+    $("expenseForm").addEventListener("submit", e => { e.preventDefault(); saveExpense(); });
+    $("orderForm").addEventListener("input", e => { e.target.classList?.remove("field-error"); updateOrderPreview(); });
+    $("orderForm").addEventListener("change", updateOrderPreview);
+    $("expenseForm").addEventListener("input", e => { e.target.classList?.remove("field-error"); updateExpensePreview(); });
+    $("loginForm").addEventListener("submit", login);
+    document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+    window.addEventListener("hashchange", () => { const t = location.hash.replace("#", ""); if (TABS.includes(t) && t !== ui.tab) setTab(t); });
+
+    let searchTimer;
+    $("searchInput").addEventListener("input", e => { clearTimeout(searchTimer); searchTimer = setTimeout(() => { ui.search = e.target.value.trim(); render(); }, 150); });
+    $("searchInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        const exact = state.orders.find(o => String(o.orderNumber) === e.target.value.trim());
+        if (exact) editOrder(exact.id);
+        else if (ui.tab === "panel") setTab("pedidos");
+      }
+    });
+    $("monthFilter").addEventListener("change", e => { ui.month = e.target.value; render(); });
+    $("statusFilter").addEventListener("change", e => { ui.status = e.target.value; render(); });
+    $("pendingOnly").addEventListener("change", e => { ui.pendingOnly = e.target.checked; if (!ui.pendingOnly) ui.ordersSort = null; render(); });
+    $("clearFilters").addEventListener("click", () => {
+      Object.assign(ui, { search: "", month: "", status: "", pendingOnly: false, ordersSort: null });
+      $("searchInput").value = ""; $("statusFilter").value = ""; $("pendingOnly").checked = false; render();
+    });
+    document.addEventListener("change", e => { if (e.target.matches('select[data-action="move-status"]')) changeStatus(e.target.dataset.id, e.target.value); });
+
+    // drag & drop on board
+    $("board").addEventListener("dragstart", e => {
+      const card = e.target.closest(".kcard"); if (!card) return;
+      card.classList.add("dragging");
+      e.dataTransfer.setData("text/plain", card.dataset.order);
+      e.dataTransfer.effectAllowed = "move";
+    });
+    $("board").addEventListener("dragend", e => e.target.closest(".kcard")?.classList.remove("dragging"));
+    $("board").addEventListener("dragover", e => {
+      const col = e.target.closest(".column"); if (!col) return;
+      e.preventDefault();
+      document.querySelectorAll(".column.drag-over").forEach(c => c !== col && c.classList.remove("drag-over"));
+      col.classList.add("drag-over");
+    });
+    $("board").addEventListener("dragleave", e => { const col = e.target.closest(".column"); if (col && !col.contains(e.relatedTarget)) col.classList.remove("drag-over"); });
+    $("board").addEventListener("drop", e => {
+      const col = e.target.closest(".column"); if (!col) return;
+      e.preventDefault(); col.classList.remove("drag-over");
+      changeStatus(e.dataTransfer.getData("text/plain"), col.dataset.status);
     });
 
-    loadData().catch(error => showMessage(error.message, true));
+    document.addEventListener("keydown", e => {
+      const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);
+      if (e.key === "Escape") { if (ui.drawer) closeDrawer(); $("menu").classList.add("hidden"); }
+      if (e.key === "/" && !typing) { e.preventDefault(); $("searchInput").focus(); }
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && ui.drawer) { e.preventDefault(); $("drawerSave").click(); }
+    });
+
+    // ------------------------------------------------------------ init
+    async function init() {
+      fillSelects();
+      setGreeting();
+      setInterval(setGreeting, 60000);
+      const initialTab = location.hash.replace("#", "");
+      if (TABS.includes(initialTab)) setTab(initialTab);
+      document.querySelectorAll("[data-metric]").forEach(el => el.classList.add("skeleton"));
+      try {
+        auth = await api("/api/session");
+        $("noPasswordBanner").classList.toggle("hidden", auth.authRequired);
+        $("logoutBtn").classList.toggle("hidden", !auth.authRequired);
+        $("logoutSep").classList.toggle("hidden", !auth.authRequired);
+        if (auth.authRequired && !auth.authenticated) { showLogin(); render(); return; }
+        await loadData();
+      } catch (e) {
+        render();
+        toast(e.message, "error");
+      } finally {
+        document.querySelectorAll("[data-metric]").forEach(el => el.classList.remove("skeleton"));
+      }
+    }
+    init();
   </script>
 </body>
 </html>
-
